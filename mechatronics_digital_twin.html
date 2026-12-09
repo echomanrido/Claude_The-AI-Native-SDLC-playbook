@@ -370,6 +370,9 @@
       <a class="toc-link" href="#uml-08">08. UML 活動圖 (Activity Diagram)</a>
       <a class="toc-link" href="#uml-09">09. UML 循序圖 (Sequence Diagram)</a>
       <a class="toc-link" href="#uml-10">10. UML 類別圖 (Class Diagram)</a>
+
+      <div class="toc-group">跨領域遷移與舉一反三</div>
+      <a class="toc-link" href="#reuse-guide">🌐 如何應用到其他專案 (流程圖)</a>
     </aside>
 
     <main class="main-content">
@@ -2779,6 +2782,153 @@ END LOOP</pre>
             </svg>
           </div>
         </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- PART 3: CROSS-DOMAIN REUSE GUIDE — HOW TO APPLY ANYWHERE              -->
+      <!-- ===================================================================== -->
+      <div class="divider-banner" id="reuse-guide" style="background:linear-gradient(135deg,#065f46,#0f766e);">
+        <h3>🌐 舉一反三：如何將這套 AI-Native SDLC + 數位孿生架構應用到其他專案？</h3>
+        <p>本專案有 <strong>70% 是完全可複用的通用骨架</strong>，只需替換 <strong>30% 領域規格與介面</strong>，即可在 1 天內快速複製到機電乙級、AIoT 智慧工廠、AOI 視覺檢測或企業 Web/ERP 系統！</p>
+      </div>
+
+      <section class="section">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#059669;">通用遷移流程圖</span> 5 步驟將本範本複製到任何新領域專案</div>
+            <div class="sec-sub">保留 70% 通用工程紀律（Plan→Auto、TDD、CI Evals、REVIEW.md、bands.yaml），只替換 30% 領域介面與紅線規則</div>
+          </div>
+        </div>
+        <div class="svg-box" data-zoom="reuse">
+          <div class="svg-toolbar">
+            <button class="z-btn" onclick="zoomBox('reuse',1.15)">＋</button>
+            <button class="z-btn" onclick="zoomBox('reuse',0.85)">－</button>
+            <button class="z-btn" onclick="resetBox('reuse')">↺</button>
+          </div>
+          <div class="svg-viewport">
+            <svg viewBox="0 0 1140 310" xmlns="http://www.w3.org/2000/svg">
+              <rect width="1140" height="310" fill="#f8fafc"/>
+              <text x="570" y="26" text-anchor="middle" font-size="14.5" font-weight="800" fill="#0f172a">跨領域套用 5 步驟總流程（70% 通用骨架不變 ⇄ 30% 領域模組熱插拔）</text>
+
+              <!-- 5 Steps Row -->
+              <rect x="20" y="48" width="198" height="122" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+              <rect x="20" y="48" width="198" height="28" rx="8" fill="#2563eb"/>
+              <text x="119" y="67" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Step 1：盤點邊界與抽象</text>
+              <text x="119" y="96" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1e40af">抽離外部依賴介面</text>
+              <text x="119" y="116" text-anchor="middle" font-size="10" fill="#334155">機電→IIoAdapter</text>
+              <text x="119" y="134" text-anchor="middle" font-size="10" fill="#334155">AIoT→IMqtt / Web→IRepo</text>
+              <text x="119" y="156" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1d4ed8">產出：虛實可切換介面</text>
+
+              <line x1="218" y1="109" x2="242" y2="109" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+
+              <rect x="246" y="48" width="198" height="122" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+              <rect x="246" y="48" width="198" height="28" rx="8" fill="#059669"/>
+              <text x="345" y="67" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Step 2：立憲與安全規則</text>
+              <text x="345" y="96" text-anchor="middle" font-size="10.8" font-weight="700" fill="#065f46">替換 CLAUDE.md + Skill</text>
+              <text x="345" y="116" text-anchor="middle" font-size="10" fill="#334155">寫入新專案 Build/Test</text>
+              <text x="345" y="134" text-anchor="middle" font-size="10" fill="#334155">補上新領域踩坑與紅線</text>
+              <text x="345" y="156" text-anchor="middle" font-size="9.8" font-weight="700" fill="#047857">產出：軟約束 + 硬門禁</text>
+
+              <line x1="444" y1="109" x2="468" y2="109" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+
+              <rect x="472" y="48" width="198" height="122" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+              <rect x="472" y="48" width="198" height="28" rx="8" fill="#7c3aed"/>
+              <text x="571" y="67" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Step 3：規格與 10 大 UML</text>
+              <text x="571" y="96" text-anchor="middle" font-size="10.8" font-weight="700" fill="#5b21b6">寫 intent.md &amp; spec.md</text>
+              <text x="571" y="116" text-anchor="middle" font-size="10" fill="#334155">先產 FSM / 循序 / 類別圖</text>
+              <text x="571" y="134" text-anchor="middle" font-size="10" fill="#334155">Plan Mode 核准再寫碼</text>
+              <text x="571" y="156" text-anchor="middle" font-size="9.8" font-weight="700" fill="#6d28d9">產出：零歧義架構藍圖</text>
+
+              <line x1="670" y1="109" x2="694" y2="109" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+
+              <rect x="698" y="48" width="198" height="122" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+              <rect x="698" y="48" width="198" height="28" rx="8" fill="#d97706"/>
+              <text x="797" y="67" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Step 4：建立 Evals 題庫</text>
+              <text x="797" y="96" text-anchor="middle" font-size="10.8" font-weight="700" fill="#92400e">收集 10~30 個關鍵情境</text>
+              <text x="797" y="116" text-anchor="middle" font-size="10" fill="#334155">套用 TDD 失敗測試先行</text>
+              <text x="797" y="134" text-anchor="middle" font-size="10" fill="#334155">接上 CI 95% 門禁卡點</text>
+              <text x="797" y="156" text-anchor="middle" font-size="9.8" font-weight="700" fill="#b45309">產出：自動化品質度量衡</text>
+
+              <line x1="896" y1="109" x2="920" y2="109" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+
+              <rect x="924" y="48" width="196" height="122" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+              <rect x="924" y="48" width="196" height="28" rx="8" fill="#e11d48"/>
+              <text x="1022" y="67" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Step 5：分階段上線閉環</text>
+              <text x="1022" y="96" text-anchor="middle" font-size="10.8" font-weight="700" fill="#9f1239">審查簽核 + bands.yaml</text>
+              <text x="1022" y="116" text-anchor="middle" font-size="10" fill="#334155">先沙盒乾跑再切正式環境</text>
+              <text x="1022" y="134" text-anchor="middle" font-size="10" fill="#334155">線上異常自動回流修補</text>
+              <text x="1022" y="156" text-anchor="middle" font-size="9.8" font-weight="700" fill="#be123c">產出：持續自愈軟體系統</text>
+
+              <!-- Bottom 70% Reusable vs 30% Swappable -->
+              <rect x="20" y="196" width="540" height="94" rx="10" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+              <text x="290" y="222" text-anchor="middle" font-size="12.5" font-weight="800" fill="#4ade80">♻️ 70% 完全不用重寫的通用骨架（直接複製）</text>
+              <text x="290" y="246" text-anchor="middle" font-size="11" fill="#e2e8f0">• Git 產物鏈 (intent → spec → plan → PR → bands.yaml)</text>
+              <text x="290" y="268" text-anchor="middle" font-size="11" fill="#e2e8f0">• Hooks 防改測試考卷、REVIEW.md 三通道、10 大 UML 建模法</text>
+
+              <rect x="580" y="196" width="540" height="94" rx="10" fill="#1e293b" stroke="#d97706" stroke-width="2"/>
+              <text x="850" y="222" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fbbf24">🔌 30% 依新專案替換的領域模組（熱插拔）</text>
+              <text x="850" y="246" text-anchor="middle" font-size="11" fill="#e2e8f0">• 硬體／外部介面 (FX3U / Modbus / MQTT / SQL / Camera API)</text>
+              <text x="850" y="268" text-anchor="middle" font-size="11" fill="#e2e8f0">• 領域安全紅線 Skill、專屬踩坑記憶與 30 題業務 Eval 題庫</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 4 Real-World Cross-Domain Application Cards -->
+        <div class="deep-title" style="margin-top:20px;">4 大熱門跨領域套用對照範例（直接套用免從零摸索）</div>
+        <div class="grid-2">
+          <div class="card">
+            <h4>🤖 1. 機電整合乙級／伺服多軸與機械手臂</h4>
+            <ul>
+              <li><strong>替換介面</strong>：將 <code class="inline">MitsubishiFx3uSerialClient</code> 換成 <strong>EtherCAT / Modbus TCP / OPC-UA</strong> 驅動。</li>
+              <li><strong>替換 Skill</strong>：寫入伺服極限軟保護、多軸插補防干涉與夾爪防撞規則。</li>
+              <li><strong>數位孿生</strong>：匯入新機台 FreeCAD STEP 檔，同樣以 20ms 週期先乾跑驗證再上實機。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>📡 2. AIoT 智慧工廠（ESP32 / Raspberry Pi / MQTT）</h4>
+            <ul>
+              <li><strong>替換介面</strong>：抽出 <code class="inline">IMqttTelemetryAdapter</code>，用虛擬感測器模擬溫濕度／震動異常。</li>
+              <li><strong>替換 Hook</strong>：阻斷 AI 在韌體或設定檔寫死 Wi-Fi 密碼與金鑰（防機密外洩）。</li>
+              <li><strong>閉環維運</strong>：<code class="inline">bands.yaml</code> 監控節點斷線率與電池電壓漂移，超標自動開立維護單。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>📷 3. AOI 視覺瑕疵檢測機台（C# + OpenCV / ONNX）</h4>
+            <ul>
+              <li><strong>替換介面</strong>：抽出 <code class="inline">ICameraGrabber</code> 與 <code class="inline">IDefectClassifier</code>，離線重播產線瑕疵圖片集。</li>
+              <li><strong>替換 Evals</strong>：將 50 張歷史漏檢（False Negative）圖片做成 CI Continuous Evals 門禁。</li>
+              <li><strong>線上值班</strong>：產線誤判率飆升時，於群組 <code class="inline">@Claude</code> 比對最新模型權重與光源參數。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>💼 4. 企業 Web / SaaS / ERP 內部管理系統</h4>
+            <ul>
+              <li><strong>替換介面</strong>：抽出 <code class="inline">IOrderRepository</code> 與金流閘道，搭配 Docker 測試資料庫跑 TDD。</li>
+              <li><strong>替換 Skill</strong>：載入 <code class="inline">secure-api-review</code>（防 SQL Injection、權限驗證、日誌遮罩 PII）。</li>
+              <li><strong>視覺驗證</strong>：Stage 4 加上 Playwright 截圖比對，自動調整前端版面 2~3 輪收斂。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Copy-paste Universal Starter Prompt -->
+        <div class="deep-title" style="margin-top:20px;">🚀 萬用啟動模板：5 分鐘把這套架構複製到你的下一個新專案</div>
+        <div class="mini-note">
+          <strong>使用方式：</strong>開啟任何一個新專案資料夾，把下方 Prompt 中的 <code class="inline">[ ]</code> 替換為您的新題目資訊後貼給 Claude Code，系統就會自動套用完整 AI-Native SDLC 六大階段與 10 大 UML 幫您起案！
+        </div>
+<pre># ============================================================================
+# [萬用起案 Prompt] 套用 AI-Native SDLC Playbook 到任意新專案
+# ============================================================================
+請套用 Anthropic《The AI-Native SDLC Playbook》完整六大階段，協助我開發新專案：
+- 專案名稱：[填入專案名稱，例如：AOI 視覺瑕疵檢測上位機 / AIoT 溫室監控系統]
+- 開發環境：[填入技術棧，例如：C# 14 + Visual Studio 2026 / Python + FastAPI]
+- 外部介面：[填入硬體或系統，例如：Modbus TCP / MQTT Broker / PostgreSQL]
+- 絕對安全紅線：[填入不可違反的規則，例如：急停不掉料 / 不可刪庫 / 不可明文存金鑰]
+
+請依序執行（先啟動 Plan Mode，每階段產出檔案待我核准再進入下一階段）：
+1. 建立 `intent.md` 與 `spec.md`（含介面抽象層，確保支援離線模擬與真實環境切換）。
+2. 建立 `CLAUDE.md`、`.claude/skills/` 安全軟約束、`.claude/hooks/` 防偷改測試硬門禁。
+3. 產出 01~10 完整程式分析與 UML 圖表（流程、虛擬碼、路徑、Call Graph、FSM、UML 狀態/活動/循序/類別圖）。
+4. 以 TDD 先寫失敗測試再實作核心程式，並建立 `REVIEW.md`、`agent-evals.yml` 與 `bands.yaml` 閉環監控。</pre>
       </section>
     </main>
   </div>
