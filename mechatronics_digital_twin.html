@@ -262,6 +262,29 @@
     .hl-key  { color: #79c0ff; font-weight: 700; }
     .hl-attr { color: #9cdcfe; }
 
+
+    a.book-quote {
+      display: block;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    a.book-quote:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px -3px rgba(217, 119, 6, 0.25);
+      border-color: #d97706;
+    }
+    .open-ch-pill {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 700;
+      background: #d97706;
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
   </style>
 </head>
 <body data-theme="light">
@@ -458,7 +481,7 @@
         <div class="sec-head">
           <div>
             <div class="sec-title"><span class="sec-badge">全景對應圖</span> 原書精華摘錄 (Ch 01–20) ⇄ 機丙第二題實作一一對應總流程圖</div>
-            <div class="sec-sub">雙欄對照：左側為《The AI-Native SDLC Playbook》核心主軸，右側為機電整合丙級第二題 + 三菱 FX3U + FreeCAD 3D 數位孿生具體落地成果（💡 點擊任一列可立即跳轉至下方一一對應圖文詳解！）</div>
+            <div class="sec-sub">雙欄對照：左側為《The AI-Native SDLC Playbook》核心主軸，右側為機電整合丙級第二題 + 三菱 FX3U + FreeCAD 3D 數位孿生具體落地成果（💡 點擊<strong>左欄</strong>另開新分頁直達原書對應章節；點擊<strong>右欄</strong>平滑跳轉至下方一一對應實作詳解！）</div>
           </div>
         </div>
         <div class="svg-box" data-zoom="cmap">
@@ -618,20 +641,32 @@
               <text x="644" y="929" font-size="14" font-weight="800" fill="#9f1239">人機 70/30 黃金分工與實體機台 4 階段乾跑驗收</text>
               <text x="644" y="951" font-size="12" fill="#334155">AI 產出 FX3U 通訊/FSM/測試/UML，工程師主導機構防干涉與實機調校</text>
 
-              <!-- Clickable Row Overlays to jump smoothly to #map-01 .. #map-12 -->
+              <!-- Clickable Row Overlays: Left opens chapter in new tab, Right jumps to #map-XX -->
               <g fill="transparent" style="cursor:pointer">
-                <rect x="24" y="80" width="1112" height="60" onclick="jumpTo('map-01')"><title>點擊跳轉至：對應 01</title></rect>
-                <rect x="24" y="155" width="1112" height="60" onclick="jumpTo('map-02')"><title>點擊跳轉至：對應 02</title></rect>
-                <rect x="24" y="230" width="1112" height="60" onclick="jumpTo('map-03')"><title>點擊跳轉至：對應 03</title></rect>
-                <rect x="24" y="305" width="1112" height="60" onclick="jumpTo('map-04')"><title>點擊跳轉至：對應 04</title></rect>
-                <rect x="24" y="380" width="1112" height="60" onclick="jumpTo('map-05')"><title>點擊跳轉至：對應 05</title></rect>
-                <rect x="24" y="455" width="1112" height="60" onclick="jumpTo('map-06')"><title>點擊跳轉至：對應 06</title></rect>
-                <rect x="24" y="530" width="1112" height="60" onclick="jumpTo('map-07')"><title>點擊跳轉至：對應 07</title></rect>
-                <rect x="24" y="605" width="1112" height="60" onclick="jumpTo('map-08')"><title>點擊跳轉至：對應 08</title></rect>
-                <rect x="24" y="680" width="1112" height="60" onclick="jumpTo('map-09')"><title>點擊跳轉至：對應 09</title></rect>
-                <rect x="24" y="755" width="1112" height="60" onclick="jumpTo('map-10')"><title>點擊跳轉至：對應 10</title></rect>
-                <rect x="24" y="830" width="1112" height="60" onclick="jumpTo('map-11')"><title>點擊跳轉至：對應 11</title></rect>
-                <rect x="24" y="905" width="1112" height="60" onclick="jumpTo('map-12')"><title>點擊跳轉至：對應 12</title></rect>
+                <rect x="24" y="80" width="510" height="60" onclick="window.open('index.html?ch=1', '_blank')"><title>點擊另開新分頁：閱讀原書 第 1–2 章</title></rect>
+                <rect x="626" y="80" width="510" height="60" onclick="jumpTo('map-01')"><title>點擊捲動至下方：對應 01 機丙二實作</title></rect>
+                <rect x="24" y="155" width="510" height="60" onclick="window.open('index.html?ch=3', '_blank')"><title>點擊另開新分頁：閱讀原書 第 3–4 章</title></rect>
+                <rect x="626" y="155" width="510" height="60" onclick="jumpTo('map-02')"><title>點擊捲動至下方：對應 02 機丙二實作</title></rect>
+                <rect x="24" y="230" width="510" height="60" onclick="window.open('index.html?ch=5', '_blank')"><title>點擊另開新分頁：閱讀原書 第 5–6 章</title></rect>
+                <rect x="626" y="230" width="510" height="60" onclick="jumpTo('map-03')"><title>點擊捲動至下方：對應 03 機丙二實作</title></rect>
+                <rect x="24" y="305" width="510" height="60" onclick="window.open('index.html?ch=7', '_blank')"><title>點擊另開新分頁：閱讀原書 第 7 章</title></rect>
+                <rect x="626" y="305" width="510" height="60" onclick="jumpTo('map-04')"><title>點擊捲動至下方：對應 04 機丙二實作</title></rect>
+                <rect x="24" y="380" width="510" height="60" onclick="window.open('index.html?ch=8', '_blank')"><title>點擊另開新分頁：閱讀原書 第 8 章</title></rect>
+                <rect x="626" y="380" width="510" height="60" onclick="jumpTo('map-05')"><title>點擊捲動至下方：對應 05 機丙二實作</title></rect>
+                <rect x="24" y="455" width="510" height="60" onclick="window.open('index.html?ch=9', '_blank')"><title>點擊另開新分頁：閱讀原書 第 9–10 章</title></rect>
+                <rect x="626" y="455" width="510" height="60" onclick="jumpTo('map-06')"><title>點擊捲動至下方：對應 06 機丙二實作</title></rect>
+                <rect x="24" y="530" width="510" height="60" onclick="window.open('index.html?ch=11', '_blank')"><title>點擊另開新分頁：閱讀原書 第 11 章</title></rect>
+                <rect x="626" y="530" width="510" height="60" onclick="jumpTo('map-07')"><title>點擊捲動至下方：對應 07 機丙二實作</title></rect>
+                <rect x="24" y="605" width="510" height="60" onclick="window.open('index.html?ch=12', '_blank')"><title>點擊另開新分頁：閱讀原書 第 12 章</title></rect>
+                <rect x="626" y="605" width="510" height="60" onclick="jumpTo('map-08')"><title>點擊捲動至下方：對應 08 機丙二實作</title></rect>
+                <rect x="24" y="680" width="510" height="60" onclick="window.open('index.html?ch=13', '_blank')"><title>點擊另開新分頁：閱讀原書 第 13–15 章</title></rect>
+                <rect x="626" y="680" width="510" height="60" onclick="jumpTo('map-09')"><title>點擊捲動至下方：對應 09 機丙二實作</title></rect>
+                <rect x="24" y="755" width="510" height="60" onclick="window.open('index.html?ch=16', '_blank')"><title>點擊另開新分頁：閱讀原書 第 16–17 章</title></rect>
+                <rect x="626" y="755" width="510" height="60" onclick="jumpTo('map-10')"><title>點擊捲動至下方：對應 10 機丙二實作</title></rect>
+                <rect x="24" y="830" width="510" height="60" onclick="window.open('index.html?ch=18', '_blank')"><title>點擊另開新分頁：閱讀原書 第 18 章</title></rect>
+                <rect x="626" y="830" width="510" height="60" onclick="jumpTo('map-11')"><title>點擊捲動至下方：對應 11 機丙二實作</title></rect>
+                <rect x="24" y="905" width="510" height="60" onclick="window.open('index.html?ch=19', '_blank')"><title>點擊另開新分頁：閱讀原書 第 19–20 章</title></rect>
+                <rect x="626" y="905" width="510" height="60" onclick="jumpTo('map-12')"><title>點擊捲動至下方：對應 12 機丙二實作</title></rect>
               </g>
             </svg>
           </div>
@@ -832,10 +867,10 @@
             <div class="sec-sub">原書：代碼不再是瓶頸，以 Committed Artifact 驅動閉環 → 機丙二落地：以 <code>IIoAdapter</code> 解耦硬體，免等實體機台即可 3D 模擬</div>
           </div>
         <div class="book-map-box" data-excerpt-for="map-01">
-          <div class="book-quote">
-            <h5>📖 原書精華摘錄（①②③ 一一對應）</h5>
+          <a class="book-quote" href="index.html?ch=1" target="_blank" rel="noopener" title="點擊另開新分頁，直接前往《The AI-Native SDLC Playbook》第 1–2 章">
+            <h5>📖 原書精華摘錄（①②③ 一一對應）<span class="open-ch-pill">↗ 新分頁看第 1–2 章</span></h5>
             <ul style="list-style:none;padding-left:0;margin:0;font-size:12.6px;line-height:1.65;"><li><strong>① 代碼不再是瓶頸</strong>：AI 寫碼極快，瓶頸已移至左右兩端規劃、審查與硬體排隊。</li><li><strong>② Committed Artifact 閉環</strong>：每個階段以 Git 產物為終點並自動觸發下一階段。</li><li><strong>③ 人類專注高價值架構</strong>：將重複手寫交給 AI，工程師專注介面邊界與安全。</li></ul>
-          </div>
+          </a>
           <div class="impl-steps">
             <h5>⚙️ 機丙二實作落地（⇄ 對應 ①②③）</h5>
             <ul style="list-style:none;padding-left:0;margin:0;font-size:12.6px;line-height:1.65;"><li><strong>① 抽離硬體解耦</strong>：建立 <code>IIoAdapter</code>，免搶實體機台即可 3D 數位孿生開發。</li><li><strong>② 方案分層入版控</strong>：VS 2026 拆分為 Core / IoAdapters / DigitalTwin / Tests 四專案。</li><li><strong>③ 單一核心虛實通用</strong>：同一套 C# FSM 一鍵切換三菱 FX3U 與 FreeCAD 3D 模型。</li></ul>
@@ -878,10 +913,10 @@
             <div class="sec-sub">原書：以 <code>CLAUDE.md</code> 作為專案憲章，記錄 Commands、Conventions 與踩坑記憶 → 機丙二落地：鎖定 NC 急停邏輯與 FX3U 特殊位元序</div>
           </div>
         <div class="book-map-box" data-excerpt-for="map-02">
-          <div class="book-quote">
-            <h5>📖 原書精華摘錄（①②③ 一一對應）</h5>
+          <a class="book-quote" href="index.html?ch=3" target="_blank" rel="noopener" title="點擊另開新分頁，直接前往《The AI-Native SDLC Playbook》第 3–4 章">
+            <h5>📖 原書精華摘錄（①②③ 一一對應）<span class="open-ch-pill">↗ 新分頁看第 3–4 章</span></h5>
             <ul style="list-style:none;padding-left:0;margin:0;font-size:12.6px;line-height:1.65;"><li><strong>① 單一指令驗證</strong>：在 <code>CLAUDE.md</code> 明列 Commands，讓 AI 隨時自我檢查。</li><li><strong>② 明確架構邊界</strong>：寫清楚模組職責與禁止耦合的紅線。</li><li><strong>③ Things Claude gets wrong</strong>：把團隊踩過的坑寫成永久記憶，避免重複犯錯。</li></ul>
-          </div>
+          </a>
           <div class="impl-steps">
             <h5>⚙️ 機丙二實作落地（⇄ 對應 ①②③）</h5>
             <ul style="list-style:none;padding-left:0;margin:0;font-size:12.6px;line-height:1.65;"><li><strong>① 封裝建置與測試</strong>：寫入 <code>dotnet build</code> / <code>dotnet test</code> / <code>dotnet format</code>。</li><li><strong>② 隔離通訊與 UI</strong>：明訂 <code>MitsubishiFx3uSerialClient</code> 獨立、核心不碰 WPF。</li><li><strong>③ 鎖死機丙二陷阱</strong>：明文寫死 <code>X17(EMS)</code> 為 NC 常閉與 FX3U 特殊 ASCII 位元序。</li></ul>
@@ -943,10 +978,10 @@
             <div class="sec-sub">原書：Skills 軟約束讓違規罕見 + PreToolUse Hooks Exit 2 讓違規不可能 → 機丙二落地：工安保壓規範 + 禁止 AI 偷改測試考卷</div>
           </div>
         <div class="book-map-box" data-excerpt-for="map-03">
-          <div class="book-quote">
-            <h5>📖 原書精華摘錄（①②③ 一一對應）</h5>
+          <a class="book-quote" href="index.html?ch=5" target="_blank" rel="noopener" title="點擊另開新分頁，直接前往《The AI-Native SDLC Playbook》第 5–6 章">
+            <h5>📖 原書精華摘錄（①②③ 一一對應）<span class="open-ch-pill">↗ 新分頁看第 5–6 章</span></h5>
             <ul style="list-style:none;padding-left:0;margin:0;font-size:12.6px;line-height:1.65;"><li><strong>① Skills 軟約束</strong>：將領域安全手冊寫進 <code>SKILL.md</code>，讓違規極其罕見。</li><li><strong>② Hooks 硬門禁</strong>：在 <code>PreToolUse</code> 跑確定性腳本，違規直接 Exit 2 物理阻斷。</li><li><strong>③ MCP 最小權限</strong>：外部工具僅授唯讀與白名單能力，防越權操作。</li></ul>
-          </div>
+          </a>
           <div class="impl-steps">
             <h5>⚙️ 機丙二實作落地（⇄ 對應 ①②③）</h5>
             <ul style="list-style:none;padding-left:0;margin:0;font-size:12.6px;line-height:1.65;"><li><strong>① 工安 Skill 建置</strong>：寫入 <code>c2-safety-rules</code>（急停保壓不落料 + 復歸先升後翻）。</li><li><strong>② 防作弊 Hook</strong>：<code>fx3u-guard.ps1</code> 攔截修 Bug 模式偷改 <code>Tests/**</code> 考卷。</li><li><strong>③ 唯讀遙測讀取</strong>：只允許 AI 唯讀建置日誌與虛擬感測器，禁止私自直連實機。</li></ul>
@@ -1010,10 +1045,10 @@ if ($ToolTarget -match "Tests" -and $env:BUGFIX_MODE -eq "1") {
             <div class="sec-sub">原書：口語詰問產出 <code>intent.md</code> 並由 PO 簽核 Commit → 機丙二落地：整合檢定需求與 FX3U 序列連線為版本控制意圖檔</div>
           </div>
         <div class="book-map-box" data-excerpt-for="map-04">
-          <div class="book-quote">
-            <h5>📖 原書精華摘錄（①②③ 一一對應）</h5>
+          <a class="book-quote" href="index.html?ch=7" target="_blank" rel="noopener" title="點擊另開新分頁，直接前往《The AI-Native SDLC Playbook》第 7 章">
+            <h5>📖 原書精華摘錄（①②③ 一一對應）<span class="open-ch-pill">↗ 新分頁看第 7 章</span></h5>
             <ul style="list-style:none;padding-left:0;margin:0;font-size:12.6px;line-height:1.65;"><li><strong>① 非技術口語捕獲</strong>：需求發起人用自然語言說明痛點，無須先懂 Git 或寫 PRD。</li><li><strong>② AI 主動追問邊界</strong>：由 Claude 追問使用者、約束條件與例外狀況。</li><li><strong>③ 負責人審閱 Commit</strong>：產出 <code>intent.md</code> 經 PO 簽核寫入 Git 觸發下一階段。</li></ul>
-          </div>
+          </a>
           <div class="impl-steps">
             <h5>⚙️ 機丙二實作落地（⇄ 對應 ①②③）</h5>
             <ul style="list-style:none;padding-left:0;margin:0;font-size:12.6px;line-height:1.65;"><li><strong>① 彙整雙原始需求</strong>：將 <code>Step1 (3D)</code> 與 <code>Step2 (FX3U)</code> 口語合併為 <code>intent.md</code>。</li><li><strong>② 補齊檢定細節</strong>：追問確認紅黑料各 2 顆、黑料 RL 0.5s 閃爍、連續 10 秒無料停機。</li><li><strong>③ 指導教師簽核</strong>：由實習工場教師確認無遺漏後 Commit，正式啟動規格設計。</li></ul>
@@ -1041,10 +1076,10 @@ Author: 機電整合教學與自動化團隊 | Status: Approved (Git Commit #c2-
             <div class="sec-sub">原書：左移安全審查並產出技術規格與原型 → 機丙二落地：精準定義 5 大運動軸自由度與三菱 FX3U 協定格式</div>
           </div>
         <div class="book-map-box" data-excerpt-for="map-05">
-          <div class="book-quote">
-            <h5>📖 原書精華摘錄（①②③ 一一對應）</h5>
+          <a class="book-quote" href="index.html?ch=8" target="_blank" rel="noopener" title="點擊另開新分頁，直接前往《The AI-Native SDLC Playbook》第 8 章">
+            <h5>📖 原書精華摘錄（①②③ 一一對應）<span class="open-ch-pill">↗ 新分頁看第 8 章</span></h5>
             <ul style="list-style:none;padding-left:0;margin:0;font-size:12.6px;line-height:1.65;"><li><strong>① 左移安全審查</strong>：在設計階段即載入安全與架構 Skills，消滅事後重工。</li><li><strong>② 結構化技術規格</strong>：將意圖轉化為精準介面、點位與狀態契約 <code>spec.md</code>。</li><li><strong>③ 快速互動原型</strong>：先做可點擊 UI 原型驗證操作習慣，再寫正式後端程式。</li></ul>
-          </div>
+          </a>
           <div class="impl-steps">
             <h5>⚙️ 機丙二實作落地（⇄ 對應 ①②③）</h5>
             <ul style="list-style:none;padding-left:0;margin:0;font-size:12.6px;line-height:1.65;"><li><strong>① 對齊官方圖檔</strong>：依 <code>02.機構圖</code> 與 <code>03.機構說明</code> 定案 <code>X0~X17 / Y0~Y17</code> 點位。</li><li><strong>② 定義 FX3U 與 3D 軸</strong>：寫定 <code>9600,7,E,1</code> 封包表與 STEP 5 軸關節行程。</li><li><strong>③ WPF 面板原型</strong>：先產出 ST/RST、EMS、COS1/2、16 顆 Y 鈕與 32 顆綠燈原型確認。</li></ul>
@@ -1081,10 +1116,10 @@ Author: 機電整合教學與自動化團隊 | Status: Approved (Git Commit #c2-
             <div class="sec-sub">原書：Plan Mode 核准 <code>plan.md</code> 後切換 Auto Mode 實作 + Verifier 驗收 → 機丙二落地：獨立 FX3U 序列類別與解碼器視覺化</div>
           </div>
         <div class="book-map-box" data-excerpt-for="map-06">
-          <div class="book-quote">
-            <h5>📖 原書精華摘錄（①②③ 一一對應）</h5>
+          <a class="book-quote" href="index.html?ch=9" target="_blank" rel="noopener" title="點擊另開新分頁，直接前往《The AI-Native SDLC Playbook》第 9–10 章">
+            <h5>📖 原書精華摘錄（①②③ 一一對應）<span class="open-ch-pill">↗ 新分頁看第 9–10 章</span></h5>
             <ul style="list-style:none;padding-left:0;margin:0;font-size:12.6px;line-height:1.65;"><li><strong>① Plan Mode 預設起點</strong>：先唯讀探索並產出 <code>plan.md</code>（異動檔、順序、風險）。</li><li><strong>② Auto Mode 高速建置</strong>：人類核准計畫後由 AI 自主生成高品質模組碼。</li><li><strong>③ Verifier 獨立子代理</strong>：於乾淨上下文扮演黑盒驗證員，檢查實作是否對齊規格。</li></ul>
-          </div>
+          </a>
           <div class="impl-steps">
             <h5>⚙️ 機丙二實作落地（⇄ 對應 ①②③）</h5>
             <ul style="list-style:none;padding-left:0;margin:0;font-size:12.6px;line-height:1.65;"><li><strong>① 規劃三層實作順序</strong>：<code>plan.md</code> 排定先寫 FX3U 通訊 → 再寫 FSM → 最後綁定 3D。</li><li><strong>② 生成 C# 14 核心</strong>：實作 <code>MitsubishiFx3uSerialClient</code> 與 <code>PeriodicTimer(20ms)</code> 迴圈。</li><li><strong>③ 獨立核對 10 大 UML</strong>：派 <code>verifier.md</code> 比對 Step 1~27 狀態與 01–10 UML 完全一致。</li></ul>
@@ -1197,10 +1232,10 @@ public sealed class MitsubishiFx3uSerialClient : IIoAdapter, IDisposable
             <div class="sec-sub">原書：先寫失敗測試並 Commit，再由 Hook 鎖定測試檔，讓 AI 自我修復到 <code>dotnet test</code> 全綠</div>
           </div>
         <div class="book-map-box" data-excerpt-for="map-07">
-          <div class="book-quote">
-            <h5>📖 原書精華摘錄（①②③ 一一對應）</h5>
+          <a class="book-quote" href="index.html?ch=11" target="_blank" rel="noopener" title="點擊另開新分頁，直接前往《The AI-Native SDLC Playbook》第 11 章">
+            <h5>📖 原書精華摘錄（①②③ 一一對應）<span class="open-ch-pill">↗ 新分頁看第 11 章</span></h5>
             <ul style="list-style:none;padding-left:0;margin:0;font-size:12.6px;line-height:1.65;"><li><strong>① 單一非零退出碼</strong>：把測試打包成一鍵指令，讓 AI 用 Exit 0 / Non-zero 自我修正。</li><li><strong>② Bug 修復 TDD 鐵律</strong>：必先寫出重現問題的失敗測試並 Commit，再修業務碼。</li><li><strong>③ 貼出綠燈證據</strong>：回報完工時必須附上真實測試通過日誌，杜絕幻覺報喜。</li></ul>
-          </div>
+          </a>
           <div class="impl-steps">
             <h5>⚙️ 機丙二實作落地（⇄ 對應 ①②③）</h5>
             <ul style="list-style:none;padding-left:0;margin:0;font-size:12.6px;line-height:1.65;"><li><strong>① 綁定 dotnet test</strong>：在 Verification Block 規定每次修改必跑 <code>dotnet test</code>。</li><li><strong>② 先寫兩大關鍵測試</strong>：驗證封包 <code>5584</code> 解碼與 Step 9 急停時 <code>Y10</code> 不放氣。</li><li><strong>③ 自動迭代至全綠</strong>：在 Hook 保護考卷下自主修復解碼與互鎖邏輯並貼出全綠紀錄。</li></ul>
@@ -1271,10 +1306,10 @@ public void EmsPressed_WhileVacuumHolding_MustNotReleaseDMinus()
             <div class="sec-sub">原書：修改 <code>CLAUDE.md</code> / <code>.claude/**</code> 自動跑批真實任務 → 機丙二落地：30 個檢定情境評測集，通過率 &lt; 95% 阻斷合併</div>
           </div>
         <div class="book-map-box" data-excerpt-for="map-08">
-          <div class="book-quote">
-            <h5>📖 原書精華摘錄（①②③ 一一對應）</h5>
+          <a class="book-quote" href="index.html?ch=12" target="_blank" rel="noopener" title="點擊另開新分頁，直接前往《The AI-Native SDLC Playbook》第 12 章">
+            <h5>📖 原書精華摘錄（①②③ 一一對應）<span class="open-ch-pill">↗ 新分頁看第 12 章</span></h5>
             <ul style="list-style:none;padding-left:0;margin:0;font-size:12.6px;line-height:1.65;"><li><strong>① 真實歷史任務題庫</strong>：挑選 20–50 個真實業務案例建立黃金評測集 (Evals)。</li><li><strong>② 配置變更自動觸發</strong>：異動 <code>CLAUDE.md</code> / <code>.claude/**</code> 與夜間排程皆自動跑批。</li><li><strong>③ Pass-Rate 門禁卡點</strong>：通過率低於門檻即阻斷 PR，防止規則越改越差。</li></ul>
-          </div>
+          </a>
           <div class="impl-steps">
             <h5>⚙️ 機丙二實作落地（⇄ 對應 ①②③）</h5>
             <ul style="list-style:none;padding-left:0;margin:0;font-size:12.6px;line-height:1.65;"><li><strong>① 建置 30 題機丙題庫</strong>：覆蓋紅黑×朝上朝下、翻料 3''~7''、急停保壓與雙路徑復歸。</li><li><strong>② 設定 Windows CI</strong>：於 <code>agent-evals.yml</code> 用 <code>claude -p</code> 非互動跑 <code>dotnet test</code>。</li><li><strong>③ 鎖定 95% 通過門檻</strong>：任何修改提示詞導致機丙動作錯誤率上升的 PR 直接阻斷。</li></ul>
@@ -1325,10 +1360,10 @@ jobs:
             <div class="sec-sub">原書：AI 負責三通道掃描與 <code>@claude</code> 自動修補，具名人類 Code Owner 守住最後一公里 → 機丙二落地：實機連線版 MSIX 必須雙人簽核</div>
           </div>
         <div class="book-map-box" data-excerpt-for="map-09">
-          <div class="book-quote">
-            <h5>📖 原書精華摘錄（①②③ 一一對應）</h5>
+          <a class="book-quote" href="index.html?ch=13" target="_blank" rel="noopener" title="點擊另開新分頁，直接前往《The AI-Native SDLC Playbook》第 13–15 章">
+            <h5>📖 原書精華摘錄（①②③ 一一對應）<span class="open-ch-pill">↗ 新分頁看第 13–15 章</span></h5>
             <ul style="list-style:none;padding-left:0;margin:0;font-size:12.6px;line-height:1.65;"><li><strong>① REVIEW.md 三通道</strong>：強制分開審查 Bugs、Security、Compliance，並限制最多 5 個 Nits。</li><li><strong>② @claude 評論串修復</strong>：審查者留評論即可喚起 AI 自動推送修復 Commit。</li><li><strong>③ 職責分離與發佈鎖</strong>：AI 永不可自批自合，生產發佈必過 <code>production-gate.sh</code>。</li></ul>
-          </div>
+          </a>
           <div class="impl-steps">
             <h5>⚙️ 機丙二實作落地（⇄ 對應 ①②③）</h5>
             <ul style="list-style:none;padding-left:0;margin:0;font-size:12.6px;line-height:1.65;"><li><strong>① 撰寫機丙審查憲章</strong>：明訂核對 <code>04.流程圖.png</code>、T0/T2/10s 計時器與急停保壓。</li><li><strong>② PR 即時補齊防禦</strong>：於 PR 討論串 <code>@claude</code> 自動補全 8 進位索引邊界檢查。</li><li><strong>③ 實機版雙人簽章</strong>：打包連線實體 FX3U 的 MSIX 前，強制驗明教師與工程師授權碼。</li></ul>
@@ -1351,10 +1386,10 @@ jobs:
             <div class="sec-sub">原書：Closing the Loop + 定期安全掃描 → 機丙二落地：氣壓老化/吸盤漏氣/3D 偏差自動開立下一輪 <code>intent.md</code></div>
           </div>
         <div class="book-map-box" data-excerpt-for="map-10">
-          <div class="book-quote">
-            <h5>📖 原書精華摘錄（①②③ 一一對應）</h5>
+          <a class="book-quote" href="index.html?ch=16" target="_blank" rel="noopener" title="點擊另開新分頁，直接前往《The AI-Native SDLC Playbook》第 16–17 章">
+            <h5>📖 原書精華摘錄（①②③ 一一對應）<span class="open-ch-pill">↗ 新分頁看第 16–17 章</span></h5>
             <ul style="list-style:none;padding-left:0;margin:0;font-size:12.6px;line-height:1.65;"><li><strong>① bands.yaml 健康控制帶</strong>：定義關鍵指標上下限，越界自動開立 <code>intent.md</code> 閉環。</li><li><strong>② 雙向過期防禦</strong>：代碼每週都在變、模型每半年升級，必須定期重掃弱點。</li><li><strong>③ 語境感知漏洞挖掘</strong>：用 Claude Security 揪出傳統 SAST 看不見的跨模組邏輯缺陷。</li></ul>
-          </div>
+          </a>
           <div class="impl-steps">
             <h5>⚙️ 機丙二實作落地（⇄ 對應 ①②③）</h5>
             <ul style="list-style:none;padding-left:0;margin:0;font-size:12.6px;line-height:1.65;"><li><strong>① 監控 3 大實機指標</strong>：FX3U Checksum 錯誤率 (&gt;1%)、<code>ps1</code> 建立 (&gt;1.2s)、3D 偏差 (&gt;50ms)。</li><li><strong>② 異常自動回流改善</strong>：吸盤老化或雜訊超標時，自動在 Git 建立下一輪 <code>intent.md</code>。</li><li><strong>③ 每週排程深度巡檢</strong>：定期檢查序列埠緩衝區處理與非同步取消權杖 (CancellationToken) 洩漏。</li></ul>
@@ -1379,10 +1414,10 @@ monitors:
             <div class="sec-sub">原書：在 Slack 呼叫 <code>@Claude</code> 整合監控日誌完成 RCA、沙盒 Hotfix 與 Postmortem → 機丙二落地：卡料/漏氣秒級診斷與知識閉環</div>
           </div>
         <div class="book-map-box" data-excerpt-for="map-11">
-          <div class="book-quote">
-            <h5>📖 原書精華摘錄（①②③ 一一對應）</h5>
+          <a class="book-quote" href="index.html?ch=18" target="_blank" rel="noopener" title="點擊另開新分頁，直接前往《The AI-Native SDLC Playbook》第 18 章">
+            <h5>📖 原書精華摘錄（①②③ 一一對應）<span class="open-ch-pill">↗ 新分頁看第 18 章</span></h5>
             <ul style="list-style:none;padding-left:0;margin:0;font-size:12.6px;line-height:1.65;"><li><strong>① Slack @Claude 即時接管</strong>：事故頻道標註 AI，免切換後台即時匯流上下文。</li><li><strong>② MCP 拉取觀測數據</strong>：關聯日誌與近期 Git Diff 完成 RCA，並在隔離沙盒驗證補丁。</li><li><strong>③ 覆盤沉澱為永久免疫</strong>：自動產出 5-Whys Postmortem，將教訓回寫 <code>CLAUDE.md</code>。</li></ul>
-          </div>
+          </a>
           <div class="impl-steps">
             <h5>⚙️ 機丙二實作落地（⇄ 對應 ①②③）</h5>
             <ul style="list-style:none;padding-left:0;margin:0;font-size:12.6px;line-height:1.65;"><li><strong>① 工場異常即時呼叫</strong>：實習現場卡料或通訊中斷時，直接於群組 <code>@Claude</code> 展開排查。</li><li><strong>② 3D 沙盒重現驗證</strong>：拉取 FX3U Log 與 3D 快照定位問題，先在 3D 模擬驗證 Hotfix。</li><li><strong>③ 新增第 31 個 Eval</strong>：將本次故障時序永久寫入 <code>CLAUDE.md</code> 與 Continuous Evals。</li></ul>
@@ -1422,10 +1457,10 @@ monitors:
             <div class="sec-sub">原書：人類掌握安全邊界與最終驗收，AI 放大工程槓桿 → 機丙二落地：4 階段安全上機乾跑驗收 SOP</div>
           </div>
         <div class="book-map-box" data-excerpt-for="map-12">
-          <div class="book-quote">
-            <h5>📖 原書精華摘錄（①②③ 一一對應）</h5>
+          <a class="book-quote" href="index.html?ch=19" target="_blank" rel="noopener" title="點擊另開新分頁，直接前往《The AI-Native SDLC Playbook》第 19–20 章">
+            <h5>📖 原書精華摘錄（①②③ 一一對應）<span class="open-ch-pill">↗ 新分頁看第 19–20 章</span></h5>
             <ul style="list-style:none;padding-left:0;margin:0;font-size:12.6px;line-height:1.65;"><li><strong>① 零資料保留與治理</strong>：落實 ZDR 隱私、VPC 隔離與 DORA 效能指標（捨棄 LOC）。</li><li><strong>② 人機協同黃金分工</strong>：AI 承擔大量實作與測試，人類把關架構、工安與最終責任。</li><li><strong>③ 漸進式安全上線</strong>：從沙盒模擬到實體環境分階段驗證，確保零事故交付。</li></ul>
-          </div>
+          </a>
           <div class="impl-steps">
             <h5>⚙️ 機丙二實作落地（⇄ 對應 ①②③）</h5>
             <ul style="list-style:none;padding-left:0;margin:0;font-size:12.6px;line-height:1.65;"><li><strong>① 人機 70/30 分工</strong>：AI 產出通訊/FSM/測試/UML；工程師主導氣壓調壓、磁簧微調與工安。</li><li><strong>② 4 階段乾跑驗收 SOP</strong>：3D 全測 → 斷氣 32 燈點檢 → 低壓 16 鈕單動 → 紅黑料實機全自動。</li><li><strong>③ 打造永續教學資產</strong>：本系統與 10 大 UML 圖表成為檢定實習工場的標準數位孿生教材。</li></ul>

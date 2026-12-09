@@ -839,8 +839,22 @@
     let flowchartTransform = { x: 0, y: 0, scale: 1 };
     let mindmapTransform = { x: 0, y: 0, scale: 1 };
 
-    // 初始化載入
+    // 初始化載入（支援 ?ch=N 或 #ch=N 直接跳轉至指定章節）
     document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      let chParam = params.get("ch");
+      if (!chParam && window.location.hash) {
+        const m = window.location.hash.match(/ch=(\d+)/);
+        if (m) chParam = m[1];
+      }
+      if (chParam) {
+        const targetCh = parseInt(chParam, 10);
+        const idx = detailedSlides.findIndex(s => s.chapter_id === targetCh);
+        if (idx !== -1) {
+          currentMode = 'detailed';
+          currentDetailedIdx = idx;
+        }
+      }
       buildSidebar();
       renderSlide();
       setupKeyboardShortcuts();
