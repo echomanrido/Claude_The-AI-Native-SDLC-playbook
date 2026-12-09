@@ -224,13 +224,20 @@
       <a class="toc-link" href="#real-photos">📸 實體圖 / 機構圖 / 3D STEP</a>
       <a class="toc-link" href="#hardware-spec">🔧 機丙二動作說明與 I/O 配置表</a>
 
-      <div class="toc-group">AI-Native SDLC 六大階段套用</div>
-      <a class="toc-link" href="#stage1">Stage 1: Plan (intent.md)</a>
-      <a class="toc-link" href="#stage2">Stage 2: Design (spec.md + FX3U)</a>
-      <a class="toc-link" href="#stage3">Stage 3: Build (VS 2026 / C#)</a>
-      <a class="toc-link" href="#stage4">Stage 4: Test (Feedback &amp; Evals)</a>
-      <a class="toc-link" href="#stage5">Stage 5: Deploy (REVIEW &amp; Gate)</a>
-      <a class="toc-link" href="#stage6">Stage 6: Maintain (bands.yaml)</a>
+      <div class="toc-group">如何套用到機丙 (12 步驟一一對應)</div>
+      <a class="toc-link" href="#how-to-apply">🧭 4 階段導入實戰流程圖</a>
+      <a class="toc-link" href="#map-01">01. Ch 01–02 虛實雙模架構</a>
+      <a class="toc-link" href="#map-02">02. Ch 03–04 CLAUDE.md 憲章</a>
+      <a class="toc-link" href="#map-03">03. Ch 05–06 Skill + Hook 防護網</a>
+      <a class="toc-link" href="#map-04">04. Ch 07 Stage 1: intent.md</a>
+      <a class="toc-link" href="#map-05">05. Ch 08 Stage 2: spec.md 規格</a>
+      <a class="toc-link" href="#map-06">06. Ch 09–10 Stage 3: FX3U + FSM</a>
+      <a class="toc-link" href="#map-07">07. Ch 11 Stage 4: TDD 本地自檢</a>
+      <a class="toc-link" href="#map-08">08. Ch 12 Stage 4: CI 30 情境評測</a>
+      <a class="toc-link" href="#map-09">09. Ch 13–15 Stage 5: 審查與門禁</a>
+      <a class="toc-link" href="#map-10">10. Ch 16–17 Stage 6: bands.yaml</a>
+      <a class="toc-link" href="#map-11">11. Ch 18 Stage 6: @Claude 值班</a>
+      <a class="toc-link" href="#map-12">12. Ch 19–20 人機 70/30 與乾跑驗收</a>
 
       <div class="toc-group">程式分析與 10 大 UML 建模</div>
       <a class="toc-link" href="#uml-01">01. 分析程式流程</a>
@@ -384,7 +391,7 @@
         <div class="sec-head">
           <div>
             <div class="sec-title"><span class="sec-badge">全景對應圖</span> Playbook 全書章節 (Ch 01–20) ⇄ 機丙第二題 C# (VS 2026) 實作落地對應圖</div>
-            <div class="sec-sub">雙欄對照：左側為《The AI-Native SDLC Playbook》核心主軸，右側為機電整合丙級第二題 + 三菱 FX3U + FreeCAD 3D 數位孿生具體落地成果</div>
+            <div class="sec-sub">雙欄對照：左側為《The AI-Native SDLC Playbook》核心主軸，右側為機電整合丙級第二題 + 三菱 FX3U + FreeCAD 3D 數位孿生具體落地成果（💡 點擊任一列可立即跳轉至下方一一對應圖文詳解！）</div>
           </div>
         </div>
         <div class="svg-box" data-zoom="cmap">
@@ -543,6 +550,22 @@
               <rect x="626" y="905" width="510" height="60" rx="10" fill="#fff1f2" stroke="#fda4af" stroke-width="1.8"/>
               <text x="644" y="929" font-size="14" font-weight="800" fill="#9f1239">人機 70/30 黃金分工與實體機台 4 階段乾跑驗收</text>
               <text x="644" y="951" font-size="12" fill="#334155">AI 產出 FX3U 通訊/FSM/測試/UML，工程師主導機構防干涉與實機調校</text>
+
+              <!-- Clickable Row Overlays to jump smoothly to #map-01 .. #map-12 -->
+              <g fill="transparent" style="cursor:pointer">
+                <rect x="24" y="80" width="1112" height="60" onclick="jumpTo('map-01')"><title>點擊跳轉至：對應 01</title></rect>
+                <rect x="24" y="155" width="1112" height="60" onclick="jumpTo('map-02')"><title>點擊跳轉至：對應 02</title></rect>
+                <rect x="24" y="230" width="1112" height="60" onclick="jumpTo('map-03')"><title>點擊跳轉至：對應 03</title></rect>
+                <rect x="24" y="305" width="1112" height="60" onclick="jumpTo('map-04')"><title>點擊跳轉至：對應 04</title></rect>
+                <rect x="24" y="380" width="1112" height="60" onclick="jumpTo('map-05')"><title>點擊跳轉至：對應 05</title></rect>
+                <rect x="24" y="455" width="1112" height="60" onclick="jumpTo('map-06')"><title>點擊跳轉至：對應 06</title></rect>
+                <rect x="24" y="530" width="1112" height="60" onclick="jumpTo('map-07')"><title>點擊跳轉至：對應 07</title></rect>
+                <rect x="24" y="605" width="1112" height="60" onclick="jumpTo('map-08')"><title>點擊跳轉至：對應 08</title></rect>
+                <rect x="24" y="680" width="1112" height="60" onclick="jumpTo('map-09')"><title>點擊跳轉至：對應 09</title></rect>
+                <rect x="24" y="755" width="1112" height="60" onclick="jumpTo('map-10')"><title>點擊跳轉至：對應 10</title></rect>
+                <rect x="24" y="830" width="1112" height="60" onclick="jumpTo('map-11')"><title>點擊跳轉至：對應 11</title></rect>
+                <rect x="24" y="905" width="1112" height="60" onclick="jumpTo('map-12')"><title>點擊跳轉至：對應 12</title></rect>
+              </g>
             </svg>
           </div>
         </div>
@@ -653,92 +676,189 @@
         </div>
       </section>
 
-      <!-- Stage 1 -->
-      <section class="section" id="stage1">
+      <!-- ===================================================================== -->
+      <!-- PART 1.5: HOW TO APPLY TO MECHATRONICS C2 — FLOWCHART + 12 1-TO-1    -->
+      <!-- ===================================================================== -->
+      <div class="divider-banner" id="how-to-apply" style="background:linear-gradient(135deg,#0f172a,#b45309);">
+        <h3>🧭 如何將 Playbook 套用到機電整合丙級第二題：導入流程圖與 12 步驟一一對應詳解</h3>
+        <p>以下先以「4 階段導入實戰流程圖」建立全局順序，接著 <strong>01 ~ 12 一一對應上方全景對應圖的每一列</strong>，以「圖解 + 實作步驟 + 真實設定檔／C# 程式碼」完整示範如何落地。</p>
+      </div>
+
+      <!-- How-to-Apply Flowchart -->
+      <section class="section">
         <div class="sec-head">
           <div>
-            <div class="sec-title"><span class="sec-badge">Stage 1: PLAN</span> 意圖捕獲 — 撰寫專案專屬 <code>intent.md</code></div>
-            <div class="sec-sub">對應 Playbook 第 1 階段「Capture as intent.md」：將 <code>Step1.機丙二_3D.txt</code> 與 <code>Step2.機丙二_FX3U.txt</code> 提煉為版本控制的意圖規格</div>
+            <div class="sec-title"><span class="sec-badge">導入實戰流程圖</span> 從零開始套用到機丙二的 4 階段 12 步驟執行路線</div>
+            <div class="sec-sub">點擊任一階段或下方 01–12 對應卡片，即可對照上方全景圖逐項落地</div>
           </div>
         </div>
-<pre># Intent: PC-Based 機電整合丙級第二題 3D 數位孿生與三菱 FX3U 虛實控制系統
-Author: 機電整合教學與自動化團隊 | Status: Approved (Git Commit #c2-001)
+        <div class="svg-box" data-zoom="howto">
+          <div class="svg-toolbar">
+            <button class="z-btn" onclick="zoomBox('howto',1.15)">＋</button>
+            <button class="z-btn" onclick="zoomBox('howto',0.85)">－</button>
+            <button class="z-btn" onclick="resetBox('howto')">↺</button>
+          </div>
+          <div class="svg-viewport">
+            <svg viewBox="0 0 1140 250" xmlns="http://www.w3.org/2000/svg">
+              <rect width="1140" height="250" fill="#f8fafc"/>
+              <text x="570" y="26" text-anchor="middle" font-size="14.5" font-weight="800" fill="#0f172a">將《The AI-Native SDLC Playbook》套用到機丙二 (C# VS2026) 的 4 階段導入流程</text>
 
-## Problem (現況痛點)
-1. 機電整合丙級第二題（垂直滑台旋轉夾爪 + 迴轉旋臂真空吸盤）實體設備有限，學員無法隨時練習。
-2. 實體除錯時難以即時監看 32 點 I/O (X0~X17, Y0~Y17) 與驗證急停復歸防碰撞順序。
+              <!-- Phase 1: Blue -->
+              <rect x="24" y="48" width="250" height="165" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+              <rect x="24" y="48" width="250" height="32" rx="10" fill="#2563eb"/>
+              <text x="149" y="69" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Phase 1：基礎立憲與防護 (01–03)</text>
+              <text x="40" y="104" font-size="11.5" font-weight="700" fill="#1e40af">01. 建立 IIoAdapter 虛實雙模</text>
+              <text x="40" y="128" font-size="11.5" font-weight="700" fill="#1e40af">02. 撰寫機丙二 CLAUDE.md</text>
+              <text x="40" y="152" font-size="11.5" font-weight="700" fill="#1e40af">03. 裝設安全 Skill + Hook 門禁</text>
+              <rect x="40" y="172" width="218" height="28" rx="6" fill="#dbeafe"/>
+              <text x="149" y="190" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">產出：專案憲章 + 硬性護欄</text>
 
-## Proposed Outcome (預期成果)
-使用 Visual Studio 2026 + C# 14 (.NET 10 WPF) 整合 FreeCAD 3D 模型 (Mechatronics_C2.step)：
-1. [數位孿生模式] 無須硬體即可模擬紅/黑圓料、開口朝上/朝下、單一/連續/翻料/急停/復歸全流程。
-2. [真實 FX3U 連線模式] 透過 Serial Port (9600, 7, E, 1) 連線三菱 FX3U PLC，提供 16 顆 Y 強制切換按鈕與 32 顆 X/Y 狀態綠燈，並驅動 3D 畫面即時同步。
+              <line x1="274" y1="130" x2="300" y2="130" stroke="#475569" stroke-width="2.2" marker-end="url(#ma)"/>
 
-## Constraints (核心約束)
-- 急停 EMS (X17, NC) 壓下時馬達與電磁閥斷電，但吸盤/夾爪有夾持料件必須保持不可掉落！
-- 復歸模式 (COS1 左切) 黃燈 YL 必須 0.5s 閃爍 ≥ 3 秒，且嚴格防碰撞依序回機械原點。</pre>
+              <!-- Phase 2: Green -->
+              <rect x="304" y="48" width="250" height="165" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+              <rect x="304" y="48" width="250" height="32" rx="10" fill="#059669"/>
+              <text x="429" y="69" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Phase 2：規格與雙模建置 (04–06)</text>
+              <text x="320" y="104" font-size="11.5" font-weight="700" fill="#065f46">04. Step1+Step2 → intent.md</text>
+              <text x="320" y="128" font-size="11.5" font-weight="700" fill="#065f46">05. I/O 點位與 3D 軸 → spec.md</text>
+              <text x="320" y="152" font-size="11.5" font-weight="700" fill="#065f46">06. Plan→Auto 寫 FX3U 與 FSM</text>
+              <rect x="320" y="172" width="218" height="28" rx="6" fill="#d1fae5"/>
+              <text x="429" y="190" text-anchor="middle" font-size="10.5" font-weight="700" fill="#047857">產出：C# 核心 + 3D STEP 同步</text>
+
+              <line x1="554" y1="130" x2="580" y2="130" stroke="#475569" stroke-width="2.2" marker-end="url(#ma)"/>
+
+              <!-- Phase 3: Amber -->
+              <rect x="584" y="48" width="250" height="165" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+              <rect x="584" y="48" width="250" height="32" rx="10" fill="#d97706"/>
+              <text x="709" y="69" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Phase 3：驗證評測與審查 (07–09)</text>
+              <text x="600" y="104" font-size="11.5" font-weight="700" fill="#92400e">07. TDD 驗證封包/EMS/10s超時</text>
+              <text x="600" y="128" font-size="11.5" font-weight="700" fill="#92400e">08. CI 跑 30 情境 Evals 門禁</text>
+              <text x="600" y="152" font-size="11.5" font-weight="700" fill="#92400e">09. REVIEW.md + 雙人發佈鎖</text>
+              <rect x="600" y="172" width="218" height="28" rx="6" fill="#fef3c7"/>
+              <text x="709" y="190" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">產出：全綠測試 + 簽核 MSIX</text>
+
+              <line x1="834" y1="130" x2="860" y2="130" stroke="#475569" stroke-width="2.2" marker-end="url(#ma)"/>
+
+              <!-- Phase 4: Rose -->
+              <rect x="864" y="48" width="252" height="165" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+              <rect x="864" y="48" width="252" height="32" rx="10" fill="#e11d48"/>
+              <text x="990" y="69" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Phase 4：乾跑驗收與閉環 (10–12)</text>
+              <text x="880" y="104" font-size="11.5" font-weight="700" fill="#9f1239">10. bands.yaml 監控 ps1 與誤差</text>
+              <text x="880" y="128" font-size="11.5" font-weight="700" fill="#9f1239">11. @Claude 工場值班 RCA 覆盤</text>
+              <text x="880" y="152" font-size="11.5" font-weight="700" fill="#9f1239">12. 人機 70/30 四階段乾跑驗收</text>
+              <rect x="880" y="172" width="220" height="28" rx="6" fill="#ffe4e6"/>
+              <text x="990" y="190" text-anchor="middle" font-size="10.5" font-weight="700" fill="#be123c">產出：實機穩定運行 + 持續演化</text>
+
+              <!-- Feedback Arrow -->
+              <path d="M 990 213 L 990 236 L 149 236 L 149 217" fill="none" stroke="#e11d48" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#mr)"/>
+              <text x="570" y="232" text-anchor="middle" font-size="10.5" font-weight="700" fill="#be123c">♻️ 實機異常與覆盤經驗自動回寫 CLAUDE.md 與下一輪 intent.md</text>
+            </svg>
+          </div>
+        </div>
       </section>
 
-      <!-- Stage 2 -->
-      <section class="section" id="stage2">
+      <!-- 01 -->
+      <section class="section" id="map-01">
         <div class="sec-head">
           <div>
-            <div class="sec-title"><span class="sec-badge">Stage 2: DESIGN</span> 規格工程與 FX3U 協定設計 — 產出 <code>spec.md</code></div>
-            <div class="sec-sub">對應 Playbook 第 2 階段「Requirements and design」：定義 FX3U 獨立通訊類別、ASCII 位元對應與 3D 關節自由度規格</div>
+            <div class="sec-title"><span class="sec-badge" style="background:#2563eb;">對應 01 • Ch 01–02</span> PLC 邏輯轉 C# (.NET 10) 虛實雙模架構</div>
+            <div class="sec-sub">原書：代碼不再是瓶頸，以 Committed Artifact 驅動閉環 → 機丙二落地：以 <code>IIoAdapter</code> 解耦硬體，免等實體機台即可 3D 模擬</div>
           </div>
         </div>
         <div class="grid-2">
           <div class="card">
-            <h4>📡 三菱 FX3U Serial Port 通訊協定規格</h4>
+            <h4>🎯 如何套用到機丙二</h4>
             <ul>
-              <li><strong>參數</strong>：Baud 9600 / DataBits 7 / Parity Even / StopBits 1。</li>
-              <li><strong>讀 Y0~Y17</strong>：<code class="inline">02 30 30 30 41 30 30 32 03 36 36</code></li>
-              <li><strong>讀 X0~X17</strong>：<code class="inline">02 30 30 30 38 30 30 32 03 35 44</code></li>
-              <li><strong>回傳解碼</strong>（如 <code class="inline">02 35 35 38 34 03 43 33</code> 轉 ASCII <code class="inline">"5584"</code>）：第 1 碼=bit4~7、第 2 碼=bit0~3、第 3 碼=bit14~17、第 4 碼=bit10~13。</li>
-              <li><strong>強制 Y ON/OFF</strong>：例如 Y0 ON (<code class="inline">02 37 30 30 30 35 03 46 46</code>)、Y0 OFF (<code class="inline">02 38 30 30 30 35 03 30 30</code>)，共 16 組按鈕依當前 Y 狀態自動反向切換。</li>
+              <li>傳統實習課學員必須排隊搶一台實體機台，且修改 PLC 階梯圖缺乏版本控制。</li>
+              <li>套用 Ch 01–02 哲學：先將所有實體點位抽象為統一介面 <code class="inline">IIoAdapter</code>，讓同一套 C# 控制核心能一鍵切換「<strong>真實三菱 FX3U 模式</strong>」與「<strong>FreeCAD 3D 數位孿生模式</strong>」。</li>
+              <li>所有需求、規格、程式與測試統一提交至 Git，讓每一版控制邏輯皆可追溯。</li>
             </ul>
           </div>
-          <div class="card">
-            <h4>🧊 3D 數位孿生關節映射規格 (Mechatronics_C2.step)</h4>
-            <ul>
-              <li><strong>軸 A (Y0/Y1)</strong>：垂直雙桿滑台 Z 軸線性位移 <code class="inline">0 ~ 120mm</code> (對應 <code class="inline">a0/a1</code>)。</li>
-              <li><strong>軸 B (Y2)</strong>：迴轉缸旋臂 90° 擺動 (出料端 <code class="inline">b0</code> ↔ 進料端 <code class="inline">b1</code>)。</li>
-              <li><strong>軸 C (Y3/Y4)</strong>：氣壓夾爪開合位移 (張開極限 <code class="inline">c0</code>)。</li>
-              <li><strong>軸 E (Y6/Y7)</strong>：DC 迴轉馬達 180° 翻料旋轉 (<code class="inline">e0 ↔ e1</code>)。</li>
-              <li><strong>吸盤 D (Y5/Y10)</strong>：吸附圓料剛體綁定，觸發 <code class="inline">ps1</code> 壓力開關。</li>
-            </ul>
+          <div class="svg-box" style="margin-top:0;">
+            <svg viewBox="0 0 520 185" xmlns="http://www.w3.org/2000/svg">
+              <rect width="520" height="185" fill="#f8fafc"/>
+              <rect x="165" y="14" width="190" height="40" rx="8" fill="#1e293b"/>
+              <text x="260" y="39" text-anchor="middle" font-size="12" font-weight="700" fill="#fbbf24">C# 14 控制核心 (FSM)</text>
+              <line x1="260" y1="54" x2="260" y2="76" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+              <rect x="145" y="80" width="230" height="32" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+              <text x="260" y="100" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e40af">&lt;&lt;interface&gt;&gt; IIoAdapter</text>
+              <line x1="200" y1="112" x2="125" y2="136" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ma)"/>
+              <line x1="320" y1="112" x2="395" y2="136" stroke="#059669" stroke-width="1.8" marker-end="url(#ma)"/>
+              <rect x="18" y="138" width="220" height="36" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+              <text x="128" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">實體：FX3U Serial (9600,7,E,1)</text>
+              <rect x="282" y="138" width="220" height="36" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+              <text x="392" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">虛擬：FreeCAD 3D 數位孿生</text>
+            </svg>
           </div>
         </div>
       </section>
 
-      <!-- Stage 3 -->
-      <section class="section" id="stage3">
+      <!-- 02 -->
+      <section class="section" id="map-02">
         <div class="sec-head">
           <div>
-            <div class="sec-title"><span class="sec-badge">Stage 3: BUILD</span> Plan Mode、<code>CLAUDE.md</code>、Skills、Hooks 與 VS 2026 C# 實作</div>
-            <div class="sec-sub">對應 Playbook 第 3 階段：以 Plan Mode 產出 <code>plan.md</code>，搭配軟約束 Skill、硬門禁 Hook 與獨立 <code>MitsubishiFx3uSerialClient</code></div>
+            <div class="sec-title"><span class="sec-badge" style="background:#2563eb;">對應 02 • Ch 03–04</span> 撰寫機丙二專屬 <code>CLAUDE.md</code> 與建置指令</div>
+            <div class="sec-sub">原書：以 <code>CLAUDE.md</code> 作為專案憲章，記錄 Commands、Conventions 與踩坑記憶 → 機丙二落地：鎖定 NC 急停邏輯與 FX3U 特殊位元序</div>
           </div>
         </div>
-
         <div class="grid-2">
-          <div class="card">
-            <h4>📜 專案憲章 <code>CLAUDE.md</code></h4>
-<pre># Mechatronics C2 Digital Twin &amp; FX3U (C# / VS 2026)
+          <div>
+<pre># CLAUDE.md — Mechatronics C2 Digital Twin (C# / VS 2026)
 
-## Commands
+## Commands (單一退出碼指令)
 - Build: dotnet build MechatronicsC2.slnx -c Release
 - Test:  dotnet test --no-build --verbosity normal
+- Lint:  dotnet format --verify-no-changes
 
 ## Architecture
 - MitsubishiFx3uSerialClient 必須獨立封裝於 IoAdapters 專案。
 - 所有硬體與數位孿生均實作統一介面 IIoAdapter。
 
-## Things Claude gets wrong
+## Things Claude gets wrong (機丙二血淚踩坑區)
 - FX3U 回傳 ASCII 順序為 [4..7, 0..3, 14..17, 10..13]，
-  不可直接當成標準 Little-Endian 整數解析！
-- EMS (X17) 是 NC 常閉接點：訊號為 FALSE 才代表按下急停！</pre>
+  不可當成標準 Little-Endian 整數解析！
+- EMS (X17) 是 NC 常閉接點：訊號為 FALSE 才代表按下急停！
+- 不可在 WPF DispatcherTimer 輪詢硬體，必須用 PeriodicTimer(20ms)！</pre>
           </div>
+          <div class="svg-box" style="margin-top:0;">
+            <svg viewBox="0 0 500 260" xmlns="http://www.w3.org/2000/svg">
+              <rect width="500" height="260" fill="#f8fafc"/>
+              <text x="250" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">CLAUDE.md 四大核心區塊如何保護機丙二開發</text>
+              <rect x="24" y="42" width="215" height="90" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+              <text x="131" y="66" text-anchor="middle" font-size="12" font-weight="800" fill="#1e40af">1. Commands</text>
+              <text x="131" y="88" text-anchor="middle" font-size="10.5" fill="#334155">dotnet build / test / format</text>
+              <text x="131" y="108" text-anchor="middle" font-size="10.5" fill="#334155">確保 VS 2026 每次編譯零錯</text>
+
+              <rect x="260" y="42" width="215" height="90" rx="8" fill="#ecfdf5" stroke="#059669"/>
+              <text x="367" y="66" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">2. Architecture</text>
+              <text x="367" y="88" text-anchor="middle" font-size="10.5" fill="#334155">Core(FSM) 絕不耦合 WPF UI</text>
+              <text x="367" y="108" text-anchor="middle" font-size="10.5" fill="#334155">FX3U 通訊獨立成單一 Class</text>
+
+              <rect x="24" y="148" width="215" height="90" rx="8" fill="#fef3c7" stroke="#d97706"/>
+              <text x="131" y="172" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">3. Conventions</text>
+              <text x="131" y="194" text-anchor="middle" font-size="10.5" fill="#334155">8 進位 X0~X17 / Y0~Y17 命名</text>
+              <text x="131" y="214" text-anchor="middle" font-size="10.5" fill="#334155">所有狀態對應官方 Step 1~27</text>
+
+              <rect x="260" y="148" width="215" height="90" rx="8" fill="#ffe4e6" stroke="#e11d48"/>
+              <text x="367" y="172" text-anchor="middle" font-size="12" font-weight="800" fill="#9f1239">4. Things Claude Gets Wrong</text>
+              <text x="367" y="194" text-anchor="middle" font-size="10.5" fill="#334155">X17(NC) 反邏輯防錯記憶</text>
+              <text x="367" y="214" text-anchor="middle" font-size="10.5" fill="#334155">FX3U 特殊 Nibble 順序防呆</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 -->
+      <section class="section" id="map-03">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#2563eb;">對應 03 • Ch 05–06</span> <code>c2-safety-rules</code> Skill + <code>fx3u-guard.ps1</code> 雙層防護網</div>
+            <div class="sec-sub">原書：Skills 軟約束讓違規罕見 + PreToolUse Hooks Exit 2 讓違規不可能 → 機丙二落地：工安保壓規範 + 禁止 AI 偷改測試考卷</div>
+          </div>
+        </div>
+        <div class="grid-2">
           <div class="card">
-            <h4>🧱 安全軟約束 Skill + 硬門禁 Hook</h4>
+            <h4>🛡️ 軟約束 Skill + 硬門禁 Hook 實戰腳本</h4>
 <pre># .claude/skills/c2-safety-rules/SKILL.md (軟約束)
 1. 急停 EMS 觸發時，若 ps1=ON 或 !c0 (正夾料/吸料)，
    禁止發送 C- (Y4) 或 D- (Y10)，確保料件不掉落！
@@ -746,31 +866,145 @@ Author: 機電整合教學與自動化團隊 | Status: Approved (Git Commit #c2-
    嚴禁在低位翻轉導致夾爪撞擊進料座！
 
 # .claude/hooks/fx3u-guard.ps1 (硬門禁 PreToolUse)
-# 禁止在修復 Bug 時偷改測試檔，或未經確認修改 FX3U Checksum 表
 if ($ToolTarget -match "Tests" -and $env:BUGFIX_MODE -eq "1") {
-    Write-Error "BLOCKED: 禁止修改測試考卷"; exit 2
+    Write-Error "BLOCKED: 修 Bug 模式禁止偷改測試檔！"; exit 2
 }</pre>
           </div>
+          <div class="svg-box" style="margin-top:0;">
+            <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg">
+              <rect width="500" height="220" fill="#f8fafc"/>
+              <text x="250" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">雙層防禦攔截示意：AI 寫機電程式不再怕撞機</text>
+              <rect x="20" y="68" width="115" height="84" rx="10" fill="#1e293b"/>
+              <text x="77" y="105" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fbbf24">Claude Code</text>
+              <text x="77" y="125" text-anchor="middle" font-size="10" fill="#cbd5e1">提出程式修改</text>
+              <line x1="135" y1="110" x2="162" y2="110" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+              <rect x="166" y="48" width="142" height="124" rx="10" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
+              <text x="237" y="74" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">第一層：Skill</text>
+              <text x="237" y="96" text-anchor="middle" font-size="10" fill="#334155">自動載入工安條文</text>
+              <text x="237" y="116" text-anchor="middle" font-size="10" fill="#334155">• 急停保壓不落料</text>
+              <text x="237" y="136" text-anchor="middle" font-size="10" fill="#334155">• 復歸先升後翻</text>
+              <text x="237" y="158" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">→ 讓違規極其罕見</text>
+              <line x1="308" y1="110" x2="335" y2="110" stroke="#e11d48" stroke-width="2" marker-end="url(#mr)"/>
+              <rect x="339" y="48" width="144" height="124" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="2.2"/>
+              <text x="411" y="74" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9f1239">第二層：Hook</text>
+              <text x="411" y="96" text-anchor="middle" font-size="10" fill="#334155">PreToolUse 檢查</text>
+              <text x="411" y="116" text-anchor="middle" font-size="10" fill="#334155">• 鎖定 Tests/**</text>
+              <text x="411" y="136" text-anchor="middle" font-size="10" fill="#334155">• 違規 Exit 2 攔截</text>
+              <text x="411" y="158" text-anchor="middle" font-size="10" font-weight="700" fill="#be123c">→ 讓違規不可能</text>
+            </svg>
+          </div>
         </div>
+      </section>
 
-        <h4 style="margin-top:16px;font-size:14.5px;color:var(--color-primary);">💻 Visual Studio 2026 / C# 14 獨立三菱 FX3U 通訊類別 (<code>MitsubishiFx3uSerialClient.cs</code>)</h4>
+      <!-- 04 -->
+      <section class="section" id="map-04">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#059669;">對應 04 • Ch 07 (Stage 1)</span> 彙整 <code>Step1 (3D)</code> + <code>Step2 (FX3U)</code> 為 <code>intent.md</code></div>
+            <div class="sec-sub">原書：口語詰問產出 <code>intent.md</code> 並由 PO 簽核 Commit → 機丙二落地：整合檢定需求與 FX3U 序列連線為版本控制意圖檔</div>
+          </div>
+        </div>
+<pre># Intent: PC-Based 機電整合丙級第二題 3D 數位孿生與三菱 FX3U 虛實控制系統
+Author: 機電整合教學與自動化團隊 | Status: Approved (Git Commit #c2-001)
+
+## Problem (現況痛點)
+1. 機丙二（垂直滑台旋轉夾爪 + 迴轉旋臂真空吸盤）實體設備有限，學員排隊練習不足。
+2. 實體除錯時不易即時監看 32 點 I/O (X0~X17, Y0~Y17) 與驗證急停復歸防碰撞順序。
+
+## Proposed Outcome (預期成果)
+使用 Visual Studio 2026 + C# 14 (.NET 10 WPF) 整合 FreeCAD 3D 模型 (Mechatronics_C2.step)：
+1. [數位孿生模式] 模擬紅/黑圓料、開口朝上/朝下、單一/連續/翻料/急停/復歸全流程。
+2. [真實 FX3U 模式] 透過 Serial Port (9600, 7, E, 1) 提供 16 顆 Y 強制按鈕與 32 顆 X/Y 綠燈，並驅動 3D 即時同步。</pre>
+      </section>
+
+      <!-- 05 -->
+      <section class="section" id="map-05">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#059669;">對應 05 • Ch 08 (Stage 2)</span> 建立 <code>X0~X17 / Y0~Y17</code> 點位表與 3D 關節自由度 (<code>spec.md</code>)</div>
+            <div class="sec-sub">原書：左移安全審查並產出技術規格與原型 → 機丙二落地：精準定義 5 大運動軸自由度與三菱 FX3U 協定格式</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h4>📡 三菱 FX3U Serial Port 規格 (spec.md)</h4>
+            <ul>
+              <li><strong>參數</strong>：Baud 9600 / DataBits 7 / Parity Even / StopBits 1。</li>
+              <li><strong>讀 Y0~Y17</strong>：<code class="inline">02 30 30 30 41 30 30 32 03 36 36</code></li>
+              <li><strong>讀 X0~X17</strong>：<code class="inline">02 30 30 30 38 30 30 32 03 35 44</code></li>
+              <li><strong>強制 Y 切換</strong>：依目前讀取到的 Y 狀態自動反向發送 <code class="inline">37</code>(ON) 或 <code class="inline">38</code>(OFF)。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>🧊 FreeCAD 3D STEP 關節對映規格</h4>
+            <ul>
+              <li><strong>軸 A (Y0/Y1)</strong>：垂直雙桿滑台 Z 軸線性位移 <code class="inline">0~120mm</code> (<code class="inline">a0/a1</code>)。</li>
+              <li><strong>軸 B (Y2)</strong>：迴轉缸旋臂 90° 擺動 (<code class="inline">b0 ↔ b1</code>)。</li>
+              <li><strong>軸 C (Y3/Y4)</strong>：氣壓夾爪開合 (<code class="inline">c0</code>)。</li>
+              <li><strong>軸 E (Y6/Y7)</strong>：DC 馬達 180° 翻料 (<code class="inline">e0 ↔ e1</code>)；<strong>吸盤 D (Y5/Y10)</strong> 綁定圓料 (<code class="inline">ps1</code>)。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 -->
+      <section class="section" id="map-06">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#059669;">對應 06 • Ch 09–10 (Stage 3)</span> Plan→Auto 實作 <code>MitsubishiFx3uSerialClient</code> 與 20ms FSM</div>
+            <div class="sec-sub">原書：Plan Mode 核准 <code>plan.md</code> 後切換 Auto Mode 實作 + Verifier 驗收 → 機丙二落地：獨立 FX3U 序列類別與解碼器視覺化</div>
+          </div>
+        </div>
+        <div class="svg-box" data-zoom="fx3udec">
+          <div class="svg-toolbar">
+            <button class="z-btn" onclick="zoomBox('fx3udec',1.15)">＋</button>
+            <button class="z-btn" onclick="zoomBox('fx3udec',0.85)">－</button>
+            <button class="z-btn" onclick="resetBox('fx3udec')">↺</button>
+          </div>
+          <div class="svg-viewport">
+            <svg viewBox="0 0 1060 155" xmlns="http://www.w3.org/2000/svg">
+              <rect width="1060" height="155" fill="#f8fafc"/>
+              <text x="530" y="24" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">FX3U 回傳封包 (02 35 35 38 34 03 43 33) → ASCII "5584" 特殊位元解碼圖解</text>
+              <rect x="25" y="45" width="75" height="52" rx="6" fill="#e2e8f0" stroke="#64748b"/>
+              <text x="62" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">02</text>
+              <text x="62" y="86" text-anchor="middle" font-size="10" fill="#64748b">STX 起始</text>
+
+              <rect x="115" y="45" width="185" height="52" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+              <text x="207" y="67" text-anchor="middle" font-size="12" font-weight="800" fill="#1e40af">35 → ASCII '5' (0101)</text>
+              <text x="207" y="86" text-anchor="middle" font-size="10.5" fill="#1d4ed8">第 1 碼：Y4~Y7 (Y4,Y6 ON)</text>
+
+              <rect x="315" y="45" width="185" height="52" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+              <text x="407" y="67" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">35 → ASCII '5' (0101)</text>
+              <text x="407" y="86" text-anchor="middle" font-size="10.5" fill="#047857">第 2 碼：Y0~Y3 (Y0,Y2 ON)</text>
+
+              <rect x="515" y="45" width="185" height="52" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+              <text x="607" y="67" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">38 → ASCII '8' (1000)</text>
+              <text x="607" y="86" text-anchor="middle" font-size="10.5" fill="#b45309">第 3 碼：Y14~Y17 (Y17 ON)</text>
+
+              <rect x="715" y="45" width="185" height="52" rx="6" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.8"/>
+              <text x="807" y="67" text-anchor="middle" font-size="12" font-weight="800" fill="#5b21b6">34 → ASCII '4' (0100)</text>
+              <text x="807" y="86" text-anchor="middle" font-size="10.5" fill="#6d28d9">第 4 碼：Y10~Y13 (Y12 ON)</text>
+
+              <rect x="915" y="45" width="120" height="52" rx="6" fill="#e2e8f0" stroke="#64748b"/>
+              <text x="975" y="67" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">03 43 33</text>
+              <text x="975" y="86" text-anchor="middle" font-size="10" fill="#64748b">ETX + Checksum</text>
+
+              <rect x="115" y="112" width="785" height="28" rx="6" fill="#0f172a"/>
+              <text x="507" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="#4ade80">解碼結果即時點亮 WPF 畫面 32 顆 I/O 綠燈，並驅動 FreeCAD 3D STEP 關節同步運動！</text>
+            </svg>
+          </div>
+        </div>
 <pre>// MechatronicsC2.IoAdapters/MitsubishiFx3uSerialClient.cs (.NET 10 / C# 14)
-using System.IO.Ports;
-using System.Text;
-
 public sealed class MitsubishiFx3uSerialClient : IIoAdapter, IDisposable
 {
     private readonly SerialPort _port;
     private static readonly byte[] CmdReadY = [0x02,0x30,0x30,0x30,0x41,0x30,0x30,0x32,0x03,0x36,0x36];
     private static readonly byte[] CmdReadX = [0x02,0x30,0x30,0x30,0x38,0x30,0x30,0x32,0x03,0x35,0x44];
-    private readonly bool[] _lastY = new bool[16]; // 記錄目前讀取到的 Y0~Y7, Y10~Y17 狀態
+    private readonly bool[] _lastY = new bool[16];
 
     public MitsubishiFx3uSerialClient(string portName)
-    {
-        _port = new SerialPort(portName, 9600, Parity.Even, 7, StopBits.One) { ReadTimeout = 500 };
-    }
+        =&gt; _port = new SerialPort(portName, 9600, Parity.Even, 7, StopBits.One) { ReadTimeout = 500 };
 
-    // 依 Step2 規範解析 4 碼 ASCII：[0]=4..7, [1]=0..3, [2]=14..17, [3]=10..13
     public static bool[] DecodeFx3uBits(ReadOnlySpan&lt;byte&gt; frame)
     {
         var bits = new bool[16];
@@ -778,72 +1012,127 @@ public sealed class MitsubishiFx3uSerialClient : IIoAdapter, IDisposable
         int n1 = Convert.ToInt32(((char)frame[2]).ToString(), 16); // bit 0..3
         int n2 = Convert.ToInt32(((char)frame[3]).ToString(), 16); // bit 14..17
         int n3 = Convert.ToInt32(((char)frame[4]).ToString(), 16); // bit 10..13
-        for (int i = 0; i &lt; 4; i++)
-        {
-            bits[i]      = (n1 &amp; (1 &lt;&lt; i)) != 0; // 0..3
-            bits[i + 4]  = (n0 &amp; (1 &lt;&lt; i)) != 0; // 4..7
-            bits[i + 8]  = (n3 &amp; (1 &lt;&lt; i)) != 0; // 10..13 (octal mapped to idx 8..11)
-            bits[i + 12] = (n2 &amp; (1 &lt;&lt; i)) != 0; // 14..17 (octal mapped to idx 12..15)
+        for (int i = 0; i &lt; 4; i++) {
+            bits[i] = (n1 &amp; (1 &lt;&lt; i)) != 0; bits[i+4] = (n0 &amp; (1 &lt;&lt; i)) != 0;
+            bits[i+8] = (n3 &amp; (1 &lt;&lt; i)) != 0; bits[i+12] = (n2 &amp; (1 &lt;&lt; i)) != 0;
         }
         return bits;
     }
-
-    // 按鈕點擊：若目前 Y[idx] 為 OFF 則發送 Force ON，反之發送 Force OFF
     public async Task ToggleForceYAsync(int octalIndex, CancellationToken ct)
-    {
-        bool targetOn = !_lastY[octalIndex];
-        byte[] cmd = BuildForceYFrame(octalIndex, targetOn); // 02 37(ON)/38(OFF) 30 [addr] 30 35 03 [sum]
-        await _port.BaseStream.WriteAsync(cmd, ct);
-    }
+        =&gt; await _port.BaseStream.WriteAsync(BuildForceYFrame(octalIndex, !_lastY[octalIndex]), ct);
     public void Dispose() =&gt; _port.Dispose();
 }</pre>
       </section>
 
-      <!-- Stage 4 -->
-      <section class="section" id="stage4">
+      <!-- 07 -->
+      <section class="section" id="map-07">
         <div class="sec-head">
           <div>
-            <div class="sec-title"><span class="sec-badge">Stage 4: TEST</span> Feedback Loops 與 CI Continuous Evals</div>
-            <div class="sec-sub">對應 Playbook 第 4 階段：TDD 驗證 FX3U ASCII 解碼、紅/黑/朝上/朝下全組合與 10 秒無料自動停機</div>
+            <div class="sec-title"><span class="sec-badge" style="background:#d97706;">對應 07 • Ch 11 (Stage 4)</span> 本地 Feedback Loop：xUnit 驗證 FX3U 解碼、EMS 保壓與 10s 自動停機</div>
+            <div class="sec-sub">原書：先寫失敗測試並 Commit，再由 Hook 鎖定測試檔，讓 AI 自我修復到 <code>dotnet test</code> 全綠</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+<pre>// MechatronicsC2.Tests/Fx3uAndSafetyTests.cs
+[Fact]
+public void DecodeFx3uBits_SampleFrame5584_MatchesExpectedYBits()
+{
+    byte[] frame = [0x02, 0x35, 0x35, 0x38, 0x34, 0x03, 0x43, 0x33];
+    var y = MitsubishiFx3uSerialClient.DecodeFx3uBits(frame);
+    Assert.True(y[0] &amp;&amp; y[2] &amp;&amp; y[4] &amp;&amp; y[6] &amp;&amp; y[10] &amp;&amp; y[15]); // Y0,Y2,Y4,Y6,Y12,Y17
+}
+
+[Fact]
+public void EmsPressed_WhileVacuumHolding_MustNotReleaseDMinus()
+{
+    var fsm = new C2StepSequenceFsm(initialStep: C2Step.S9_VacuumPick);
+    var outY = fsm.Step(new IoInputs { EmsNC = false, Ps1 = true }, dtMs: 20);
+    Assert.False(outY.D_Release_Y10); // 鐵律：急停不可放開吸盤導致掉料！
+}</pre>
+          </div>
+          <div class="svg-box" style="margin-top:0;">
+            <svg viewBox="0 0 500 210" xmlns="http://www.w3.org/2000/svg">
+              <rect width="500" height="210" fill="#f8fafc"/>
+              <text x="250" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">TDD 自我驗證閉環 (Feedback Loop)</text>
+              <rect x="24" y="65" width="128" height="72" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+              <text x="88" y="95" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9f1239">1. 寫失敗測試</text>
+              <text x="88" y="116" text-anchor="middle" font-size="10" fill="#475569">Commit 固定考卷</text>
+              <line x1="152" y1="101" x2="184" y2="101" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+              <rect x="188" y="65" width="128" height="72" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+              <text x="252" y="95" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">2. Hook 鎖定</text>
+              <text x="252" y="116" text-anchor="middle" font-size="10" fill="#475569">只准改 Core/FX3U</text>
+              <line x1="316" y1="101" x2="348" y2="101" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+              <rect x="352" y="65" width="128" height="72" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+              <text x="416" y="95" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">3. dotnet test</text>
+              <text x="416" y="116" text-anchor="middle" font-size="10" fill="#475569">全綠貼日誌證據</text>
+              <path d="M 416 137 L 416 178 L 252 178 L 252 141" fill="none" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#ma)"/>
+              <text x="334" y="172" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">Non-zero 失敗 → 自動重修 (上限 5 輪)</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08 -->
+      <section class="section" id="map-08">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#d97706;">對應 08 • Ch 12 (Stage 4)</span> CI Continuous Evals：GitHub Actions 30 情境機丙二持續評測</div>
+            <div class="sec-sub">原書：修改 <code>CLAUDE.md</code> / <code>.claude/**</code> 自動跑批真實任務 → 機丙二落地：30 個檢定情境評測集，通過率 &lt; 95% 阻斷合併</div>
           </div>
         </div>
         <div class="grid-2">
           <div class="card">
-            <h4>🔁 本地 TDD 自檢迴圈 (<code>dotnet test</code>)</h4>
+            <h4>🧪 30 個機丙二黃金評測任務分布</h4>
             <ul>
-              <li><strong>FX3U 封包測試</strong>：輸入 <code class="inline">02 35 35 38 34 03 43 33</code>，斷言 <code class="inline">Y0, Y2, Y4, Y6, Y12, Y17</code> 為 ON，其餘 OFF。</li>
-              <li><strong>急停保壓測試</strong>：於 Step 9 (吸盤吸取中 <code class="inline">ps1=1</code>) 切斷 <code class="inline">EMS(X17)=false</code>，斷言 <code class="inline">D-(Y10)</code> 不得輸出，圓料不掉落。</li>
-              <li><strong>連續循環 10 秒超時</strong>：斷言無進料滿 10 秒後 <code class="inline">RL(Y15)=0, GL(Y17)=1</code> 回到 Step 1。</li>
+              <li><strong>正常 4 組合 (8 題)</strong>：紅/黑 × 朝上/朝下、單一循環與連續循環 10 秒無料自動回待機。</li>
+              <li><strong>指定翻料 (4 題)</strong>：COS2 左切 Step 3''~7'' RL 閃爍與單次翻轉。</li>
+              <li><strong>急停與防碰撞復歸 (10 題)</strong>：各步驟壓下 EMS(X17=OFF) 保壓、解除後 COS1 左切 YL 閃 ≥ 3 秒與雙路徑復歸。</li>
+              <li><strong>FX3U 通訊與異常 (8 題)</strong>：16 顆 Y 反向切換、Checksum 錯誤重試與 3D 同步延遲檢核。</li>
             </ul>
           </div>
-          <div class="card">
-            <h4>🧪 CI Continuous Evals (<code>agent-evals.yml</code>)</h4>
-            <p>建立 30 個機丙二真實任務評測集（涵蓋 4 種料件姿勢顏色組合、翻料功能 Step 3''~7''、急停雙路徑復歸 Step 23~26 vs. 23'~24'），每當異動 <code class="inline">CLAUDE.md</code> 或安全 Skill 即自動跑批，低於 95% 阻斷合併。</p>
+          <div>
+<pre># .github/workflows/agent-evals.yml
+on:
+  pull_request: { paths: ['CLAUDE.md', '.claude/**'] }
+  schedule: [{ cron: '0 2 * * *' }]
+jobs:
+  c2-evals:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          foreach ($e in Get-ChildItem evals/c2_*.json) {
+            claude -p (Get-Content $e | ConvertFrom-Json).prompt `
+              --allowedTools "Read,Edit,Bash(dotnet test)"
+          }
+          ./evals/assert-pass-rate.ps1 -MinRate 0.95</pre>
           </div>
         </div>
       </section>
 
-      <!-- Stage 5 & Stage 6 -->
-      <section class="section" id="stage5">
+      <!-- 09 -->
+      <section class="section" id="map-09">
         <div class="sec-head">
           <div>
-            <div class="sec-title"><span class="sec-badge">Stage 5: DEPLOY</span> <code>REVIEW.md</code> 三通道審查與實機連線門禁</div>
-            <div class="sec-sub">對應 Playbook 第 5 階段：Bugs / Safety / 檢定規範 Compliance 三通道 + <code>production-gate.sh</code></div>
+            <div class="sec-title"><span class="sec-badge" style="background:#d97706;">對應 09 • Ch 13–15 (Stage 5)</span> <code>REVIEW.md</code> 三通道工安審查 + <code>production-gate.sh</code> 雙人發佈門禁</div>
+            <div class="sec-sub">原書：AI 負責三通道掃描與 <code>@claude</code> 自動修補，具名人類 Code Owner 守住最後一公里 → 機丙二落地：實機連線版 MSIX 必須雙人簽核</div>
           </div>
         </div>
-<pre># REVIEW.md — 機電整合丙級二數位孿生與 FX3U 控制審查憲章
+<pre># REVIEW.md — 機電整合丙級二審查憲章
 ## Passes
-- Bugs: 檢查 FX3U 8進位點位 (Y0~Y7, Y10~Y17) 索引映射錯誤、T0(3~5s)/T2(≥3s)/10s 計時器遺漏。
-- Safety: 確認 EMS (X17 NC) 斷電保壓規則與復歸防碰撞順序（夾爪閉合必先 A+ 上升）絕對無繞過。
-- Compliance: 動作步驟 100% 符合勞動部機丙二官方流程圖 (04_flowchart.png) 與 Step2 FX3U 封包表。
-## Cap the nits: 每次審查最多 5 個排版建議；實機連線版發佈需經 production-gate.sh 具名核准。</pre>
+- Bugs: 檢查 FX3U 8進位點位 (Y0~Y7, Y10~Y17) 映射錯誤、T0(3~5s)/T2(≥3s)/10s 計時器遺漏。
+- Safety: 確認 EMS(X17 NC) 斷電保壓規則與復歸防碰撞順序（夾爪閉合必先 A+ 上升）無任何繞過。
+- Compliance: 動作步驟 100% 符合官方 04_flowchart.png 與 Step2 FX3U 封包表。
+## Cap the nits: 每次審查最多 5 個排版建議；實機連線版發佈需通過 production-gate.sh 驗明教師與工程師簽章。</pre>
       </section>
 
-      <section class="section" id="stage6">
+      <!-- 10 -->
+      <section class="section" id="map-10">
         <div class="sec-head">
           <div>
-            <div class="sec-title"><span class="sec-badge">Stage 6: MAINTAIN</span> <code>bands.yaml</code> 閉環自愈、定期掃描與線上值班</div>
-            <div class="sec-sub">對應 Playbook 第 6 階段：監控 FX3U 序列埠重試率、真空壓力開關 <code>ps1</code> 建立時間與 3D 同步延遲</div>
+            <div class="sec-title"><span class="sec-badge" style="background:#e11d48;">對應 10 • Ch 16–17 (Stage 6)</span> <code>bands.yaml</code> 監控真空 <code>ps1</code> 建立耗時與 FX3U 錯誤率</div>
+            <div class="sec-sub">原書：Closing the Loop + 定期安全掃描 → 機丙二落地：氣壓老化/吸盤漏氣/3D 偏差自動開立下一輪 <code>intent.md</code></div>
           </div>
         </div>
 <pre># bands.yaml — 機丙二虛實整合健康控制帶
@@ -852,8 +1141,79 @@ monitors:
     threshold_max: 0.01            # RS-232/422 雜訊導致 Checksum 錯誤率 &gt; 1%
     action: open_intent_draft      # 自動回流 Stage 1 開立通訊抗干擾 intent.md
   - name: vacuum_ps1_establish_ms
-    threshold_max: 1200.0          # 真空吸盤 D+ 到 ps1 觸發超過 1.2 秒 (預警吸盤老化/氣壓不足)
-    action: notify_claude_on_call  # 呼叫 Slack @Claude 拉取遙測日誌進行 RCA 與派修</pre>
+    threshold_max: 1200.0          # D+ 吸氣到 ps1 觸發超過 1.2 秒 (預警吸盤老化/漏氣)
+    action: notify_claude_on_call  # 觸發 Slack @Claude 進行 RCA 診斷</pre>
+      </section>
+
+      <!-- 11 -->
+      <section class="section" id="map-11">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#e11d48;">對應 11 • Ch 18 (Stage 6)</span> Claude Tag 線上值班：工場異常即時排錯並沉澱至 <code>CLAUDE.md</code></div>
+            <div class="sec-sub">原書：在 Slack 呼叫 <code>@Claude</code> 整合監控日誌完成 RCA、沙盒 Hotfix 與 Postmortem → 機丙二落地：卡料/漏氣秒級診斷與知識閉環</div>
+          </div>
+        </div>
+        <div class="svg-box" style="margin-top:4px;">
+          <svg viewBox="0 0 1060 140" xmlns="http://www.w3.org/2000/svg">
+            <rect width="1060" height="140" fill="#f8fafc"/>
+            <rect x="20" y="34" width="185" height="72" rx="10" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/>
+            <text x="112" y="64" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9f1239">1. 工場警報觸發</text>
+            <text x="112" y="84" text-anchor="middle" font-size="10" fill="#475569">Slack 呼叫 @Claude</text>
+            <line x1="205" y1="70" x2="235" y2="70" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+
+            <rect x="239" y="34" width="195" height="72" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="336" y="64" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e40af">2. MCP 拉取遙測</text>
+            <text x="336" y="84" text-anchor="middle" font-size="10" fill="#475569">FX3U Log + 3D 狀態快照</text>
+            <line x1="434" y1="70" x2="464" y2="70" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+
+            <rect x="468" y="34" width="195" height="72" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+            <text x="565" y="64" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">3. 3D 沙盒驗證補丁</text>
+            <text x="565" y="84" text-anchor="middle" font-size="10" fill="#475569">回放故障時序 → 教師授權</text>
+            <line x1="663" y1="70" x2="693" y2="70" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+
+            <rect x="697" y="34" width="340" height="72" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+            <text x="867" y="64" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">4. 自動覆盤 &amp; 回寫 CLAUDE.md + Eval</text>
+            <text x="867" y="84" text-anchor="middle" font-size="10" fill="#334155">將該故障永久轉化為第 31 個 Eval 用例，永不再犯</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- 12 -->
+      <section class="section" id="map-12">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title"><span class="sec-badge" style="background:#e11d48;">對應 12 • Ch 19–20</span> 人機 70/30 黃金分工與實體機台 4 階段乾跑驗收</div>
+            <div class="sec-sub">原書：人類掌握安全邊界與最終驗收，AI 放大工程槓桿 → 機丙二落地：4 階段安全上機乾跑驗收 SOP</div>
+          </div>
+        </div>
+        <div class="svg-box" style="margin-top:4px;">
+          <svg viewBox="0 0 1060 155" xmlns="http://www.w3.org/2000/svg">
+            <rect width="1060" height="155" fill="#f8fafc"/>
+            <text x="530" y="24" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">實體機台安全上線：4 階段乾跑驗收 SOP（AI 70% 產碼測試 ／ 工程師 30% 工安實機調校）</text>
+            <rect x="20" y="44" width="235" height="90" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="137" y="70" text-anchor="middle" font-size="12" font-weight="800" fill="#1e40af">Stage A：3D 數位孿生全測</text>
+            <text x="137" y="92" text-anchor="middle" font-size="10.5" fill="#334155">免接實體 PLC 跑完 4 種料件、</text>
+            <text x="137" y="110" text-anchor="middle" font-size="10.5" fill="#334155">翻料與急停復歸全綠燈</text>
+            <line x1="255" y1="89" x2="280" y2="89" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+
+            <rect x="284" y="44" width="235" height="90" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+            <text x="401" y="70" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">Stage B：斷氣 I/O 32 燈點檢</text>
+            <text x="401" y="92" text-anchor="middle" font-size="10.5" fill="#334155">關閉空壓氣源，連線 FX3U 確認</text>
+            <text x="401" y="110" text-anchor="middle" font-size="10.5" fill="#334155">X0~X17 與 Y0~Y17 32 綠燈正確</text>
+            <line x1="519" y1="89" x2="544" y2="89" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+
+            <rect x="548" y="44" width="235" height="90" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+            <text x="665" y="70" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">Stage C：16 鈕單動乾跑</text>
+            <text x="665" y="92" text-anchor="middle" font-size="10.5" fill="#334155">低壓供氣，逐一點擊 Y0~Y17</text>
+            <text x="665" y="110" text-anchor="middle" font-size="10.5" fill="#334155">確認無機構干涉與 EMS 斷電保壓</text>
+            <line x1="783" y1="89" x2="808" y2="89" stroke="#475569" stroke-width="2" marker-end="url(#ma)"/>
+
+            <rect x="812" y="44" width="228" height="90" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+            <text x="926" y="70" text-anchor="middle" font-size="12" font-weight="800" fill="#9f1239">Stage D：紅黑料全自動驗收</text>
+            <text x="926" y="92" text-anchor="middle" font-size="10.5" fill="#334155">實機投料驗證單一/連續/翻料</text>
+            <text x="926" y="110" text-anchor="middle" font-size="10.5" fill="#334155">與 3D 數位孿生 &lt;30ms 即時同步</text>
+          </svg>
+        </div>
       </section>
 
       <!-- ===================================================================== -->
@@ -1826,6 +2186,10 @@ END LOOP</pre>
     function openLightbox(src) {
       document.getElementById('lightbox-img').src = src;
       document.getElementById('lightbox').classList.add('open');
+    }
+    function jumpTo(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     function toggleTheme() {
       const cur = document.body.getAttribute('data-theme') || 'light';
