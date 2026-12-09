@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <title>全域架構圖 — The AI-Native SDLC Playbook</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --bg-main: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-item: #f8fafc;
+      --border-color: #e2e8f0;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --color-primary: #d97706;
+      --color-badge-bg: #fef3c7;
+      --color-badge-text: #92400e;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.08);
+    }
+    [data-theme="dark"] {
+      --bg-main: #0f172a;
+      --bg-card: #1e293b;
+      --bg-item: #334155;
+      --border-color: #475569;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --color-primary: #fbbf24;
+      --color-badge-bg: #78350f;
+      --color-badge-text: #fde68a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      transition: background 0.25s, color 0.25s;
+    }
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 24px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text-main); }
+    .logo-icon {
+      width: 30px; height: 30px; background: linear-gradient(135deg, #d97706, #b45309);
+      border-radius: 7px; display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 800; font-size: 15px;
+    }
+    .brand h1 { font-size: 16px; font-weight: 700; }
+    .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-link {
+      text-decoration: none; padding: 7px 14px; border-radius: 8px;
+      font-size: 13px; font-weight: 600; color: var(--text-muted);
+      border: 1px solid transparent; transition: all 0.2s;
+    }
+    .nav-link:hover { background: var(--bg-item); color: var(--text-main); }
+    .nav-link.active { background: var(--color-badge-bg); color: var(--color-badge-text); border-color: var(--color-primary); }
+    .theme-btn {
+      background: var(--bg-item); border: 1px solid var(--border-color); color: var(--text-main);
+      padding: 7px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .container { max-width: 1380px; margin: 0 auto; padding: 28px 24px 80px; }
+    .hero {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      color: #f8fafc; border-radius: 16px; padding: 32px 36px; margin-bottom: 28px;
+      border: 1px solid #334155;
+    }
+    .hero-badge {
+      display: inline-block; background: rgba(251,191,36,0.18); color: #fbbf24;
+      border: 1px solid rgba(251,191,36,0.4); padding: 4px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; margin-bottom: 10px;
+    }
+    .hero h2 { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+    .hero p { font-size: 14.5px; color: #cbd5e1; max-width: 920px; }
+
+    .arch-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .arch-header {
+      display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 14px;
+    }
+    .arch-title { font-size: 19px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+    .arch-num { background: var(--color-primary); color: #fff; font-size: 12px; padding: 2px 9px; border-radius: 999px; }
+    .arch-sub { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+    .zoom-controls { display: flex; gap: 6px; }
+    .z-btn {
+      background: var(--bg-item); border: 1px solid var(--border-color); color: var(--text-main);
+      padding: 5px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .z-btn:hover { border-color: var(--color-primary); color: var(--color-primary); }
+
+    .svg-viewport {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      cursor: grab;
+      user-select: none;
+    }
+    .svg-viewport:active { cursor: grabbing; }
+    .svg-viewport svg { display: block; width: 100%; height: auto; transform-origin: center center; transition: transform 0.08s ease-out; }
+    .hint-bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      margin-top: 10px; font-size: 12px; color: var(--text-muted);
+    }
+    .legend { display: flex; gap: 14px; flex-wrap: wrap; }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    /* Interactive info box */
+    .info-panel {
+      margin-top: 14px;
+      background: var(--bg-item);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--color-primary);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+    }
+    .info-panel strong { color: var(--color-primary); }
+    .interactive-node { cursor: pointer; transition: opacity 0.15s; }
+    .interactive-node:hover { opacity: 0.85; }
+  </style>
+</head>
+<body data-theme="light">
+  <header>
+    <a class="brand" href="index.html">
+      <div class="logo-icon">C</div>
+      <h1>The AI-Native SDLC Playbook 知識庫</h1>
+    </a>
+    <nav class="nav-links">
+      <a class="nav-link" href="index.html">📊 互動簡報 (228頁)</a>
+      <a class="nav-link" href="summary.html">📝 全篇內容總結</a>
+      <a class="nav-link active" href="architecture.html">🏗️ 全域架構圖</a>
+      <a class="nav-link" href="mechatronics_digital_twin.html">⚙️ 機電整合丙級二數位孿生 + 10大UML</a>
+      <button class="theme-btn" onclick="toggleTheme()">🌓 深淺主題</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge">System Architecture Blueprint • 全域視覺架構圖</span>
+      <h2>The AI-Native SDLC Playbook 完整系統架構總覽</h2>
+      <p>
+        本頁以三大高解析度互動 SVG 架構圖，完整描繪 Anthropic《The AI-Native SDLC Playbook》的六大階段閉環、Committed Artifact 信任鏈、雙層治理防禦控制面（Skills + Hooks + MCP + Subagents），以及從本地驗證到線上自愈的持續評測流水線。所有圖表皆支援滑鼠滾輪縮放、拖曳平移與點擊節點查看詳解。
+      </p>
+    </section>
+
+    <!-- Architecture Diagram 1 -->
+    <section class="arch-section">
+      <div class="arch-header">
+        <div>
+          <div class="arch-title"><span class="arch-num">架構圖 01</span> AI-Native SDLC 六大階段全域閉環與 Committed Artifact 信任鏈</div>
+          <div class="arch-sub">展示每個階段的輸入產物、AI 執行戰術 (Plays)、人類閘門審批點與 Stage 6 → Stage 1 的閉環回流</div>
+        </div>
+        <div class="zoom-controls">
+          <button class="z-btn" onclick="zoomSvg('vp1', 1.15)">＋ 放大</button>
+          <button class="z-btn" onclick="zoomSvg('vp1', 0.85)">－ 縮小</button>
+          <button class="z-btn" onclick="resetSvg('vp1')">↺ 重置</button>
+        </div>
+      </div>
+
+      <div class="svg-viewport" id="vp1">
+        <svg viewBox="0 0 1320 620" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+            </marker>
+            <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+            </marker>
+            <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/>
+            </marker>
+            <filter id="sh" x="-5%" y="-5%" width="110%" height="110%">
+              <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+            </filter>
+          </defs>
+
+          <!-- Background -->
+          <rect width="1320" height="620" fill="#f8fafc"/>
+          <text x="660" y="34" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">The AI-Native SDLC 端到端閉環系統架構 (End-to-End Closed-Loop Architecture)</text>
+          <text x="660" y="54" text-anchor="middle" font-size="12" fill="#64748b">每一階段以寫入 Git 的 Committed Artifact 結束並觸發下一階段；人類專注於關鍵閘門 (Human Gate) 決策</text>
+
+          <!-- Top Closing Loop Path: Maintain -> Plan -->
+          <path d="M 1185 170 L 1185 95 C 1185 82, 1175 78, 1160 78 L 155 78 C 140 78, 130 82, 130 95 L 130 165" fill="none" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="7,4" marker-end="url(#arr-rose)"/>
+          <rect x="460" y="64" width="400" height="26" rx="13" fill="#fff1f2" stroke="#fda4af"/>
+          <text x="660" y="81" text-anchor="middle" font-size="11.5" font-weight="700" fill="#be123c">🔄 Closing the Loop：bands.yaml 控制帶越界 → 自動生成下一輪 intent.md 草稿</text>
+
+          <!-- Stage 1: Plan -->
+          <g class="interactive-node" onclick="showInfo('info1', 'Stage 1 — Plan (規劃)', '非技術人員或營運警報透過 claude.ai / Cowork 與 Claude 腦力激盪，產出包含 Problem、Outcome、Constraints 的 intent.md。經 Product Owner 審查後寫入 Git，正式觸發 Stage 2。')">
+            <rect x="35" y="170" width="190" height="230" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" filter="url(#sh)"/>
+            <rect x="35" y="170" width="190" height="36" rx="10" fill="#2563eb"/>
+            <text x="130" y="193" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Stage 1: PLAN</text>
+            <text x="130" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Capture as intent.md</text>
+            <rect x="48" y="240" width="164" height="34" rx="6" fill="#fff" stroke="#bfdbfe"/>
+            <text x="130" y="261" text-anchor="middle" font-size="11" fill="#334155">口語詰問 / 腦力激盪</text>
+            <rect x="48" y="282" width="164" height="34" rx="6" fill="#fff" stroke="#bfdbfe"/>
+            <text x="130" y="303" text-anchor="middle" font-size="11" fill="#334155">組織模板 Skill 格式化</text>
+            <rect x="48" y="324" width="164" height="34" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+            <text x="130" y="345" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">👤 PO 審閱與核准</text>
+            <rect x="55" y="366" width="150" height="24" rx="12" fill="#1d4ed8"/>
+            <text x="130" y="382" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Artifact: intent.md</text>
+          </g>
+
+          <!-- Arrow 1->2 -->
+          <line x1="225" y1="285" x2="250" y2="285" stroke="#475569" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+          <!-- Stage 2: Design -->
+          <g class="interactive-node" onclick="showInfo('info1', 'Stage 2 — Design (設計)', '讀取 intent.md 並掛載企業安全/架構/法遵 Skills，自動產出技術規格 spec.md 與可點擊互動原型。將安全審查左移至設計期，由架構師與資安負責人核准後觸發 Build。')">
+            <rect x="255" y="170" width="190" height="230" rx="12" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2" filter="url(#sh)"/>
+            <rect x="255" y="170" width="190" height="36" rx="10" fill="#7c3aed"/>
+            <text x="350" y="193" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Stage 2: DESIGN</text>
+            <text x="350" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95">Requirements &amp; Spec</text>
+            <rect x="268" y="240" width="164" height="34" rx="6" fill="#fff" stroke="#ddd6fe"/>
+            <text x="350" y="261" text-anchor="middle" font-size="11" fill="#334155">安全 / 合規 Skills 注入</text>
+            <rect x="268" y="282" width="164" height="34" rx="6" fill="#fff" stroke="#ddd6fe"/>
+            <text x="350" y="303" text-anchor="middle" font-size="11" fill="#334155">快速互動原型驗證</text>
+            <rect x="268" y="324" width="164" height="34" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+            <text x="350" y="345" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">👤 架構 / 資安簽核</text>
+            <rect x="275" y="366" width="150" height="24" rx="12" fill="#6d28d9"/>
+            <text x="350" y="382" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Artifact: spec.md</text>
+          </g>
+
+          <!-- Arrow 2->3 -->
+          <line x1="445" y1="285" x2="470" y2="285" stroke="#475569" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+          <!-- Stage 3: Build -->
+          <g class="interactive-node" onclick="showInfo('info1', 'Stage 3 — Build (建置)', '以 Plan Mode 為預設起點產出 plan.md，確認後切換 Auto Mode 實作。受 CLAUDE.md、Skills 軟約束與 PreToolUse Hooks 硬門禁保護，並支援多 Worktree 並行與 Verifier Subagent。')">
+            <rect x="475" y="170" width="190" height="230" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2" filter="url(#sh)"/>
+            <rect x="475" y="170" width="190" height="36" rx="10" fill="#059669"/>
+            <text x="570" y="193" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Stage 3: BUILD</text>
+            <text x="570" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">Plan Mode → Auto Mode</text>
+            <rect x="488" y="240" width="164" height="34" rx="6" fill="#fff" stroke="#a7f3d0"/>
+            <text x="570" y="261" text-anchor="middle" font-size="11" fill="#334155">CLAUDE.md + Skills</text>
+            <rect x="488" y="282" width="164" height="34" rx="6" fill="#fff" stroke="#a7f3d0"/>
+            <text x="570" y="303" text-anchor="middle" font-size="11" fill="#334155">Hooks 護欄 + Subagents</text>
+            <rect x="488" y="324" width="164" height="34" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+            <text x="570" y="345" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">👤 批准 plan.md</text>
+            <rect x="495" y="366" width="150" height="24" rx="12" fill="#047857"/>
+            <text x="570" y="382" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Artifact: plan.md &amp; Diff</text>
+          </g>
+
+          <!-- Arrow 3->4 -->
+          <line x1="665" y1="285" x2="690" y2="285" stroke="#475569" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+          <!-- Stage 4: Test -->
+          <g class="interactive-node" onclick="showInfo('info1', 'Stage 4 — Test (測試)', '本地提供單一非零退出碼 Feedback Loop（TDD 先寫失敗測試 + Hook 保護測試檔不被篡改 + 前端視覺比對）；CI 透過 agent-evals.yml 執行 20–50 個真實任務持續評測，防止規則/模型劣化。')">
+            <rect x="695" y="170" width="190" height="230" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="2" filter="url(#sh)"/>
+            <rect x="695" y="170" width="190" height="36" rx="10" fill="#d97706"/>
+            <text x="790" y="193" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Stage 4: TEST</text>
+            <text x="790" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">Feedback &amp; Evals</text>
+            <rect x="708" y="240" width="164" height="34" rx="6" fill="#fff" stroke="#fde68a"/>
+            <text x="790" y="261" text-anchor="middle" font-size="11" fill="#334155">TDD 失敗測試 + 自檢迴圈</text>
+            <rect x="708" y="282" width="164" height="34" rx="6" fill="#fff" stroke="#fde68a"/>
+            <text x="790" y="303" text-anchor="middle" font-size="11" fill="#334155">CI Continuous Evals</text>
+            <rect x="708" y="324" width="164" height="34" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+            <text x="790" y="345" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">🚦 Pass-Rate 門禁卡點</text>
+            <rect x="715" y="366" width="150" height="24" rx="12" fill="#b45309"/>
+            <text x="790" y="382" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Artifact: Green Tests</text>
+          </g>
+
+          <!-- Arrow 4->5 -->
+          <line x1="885" y1="285" x2="910" y2="285" stroke="#475569" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+          <!-- Stage 5: Deploy -->
+          <g class="interactive-node" onclick="showInfo('info1', 'Stage 5 — Deploy (部署)', 'REVIEW.md 執行 Bugs / Security / Compliance 三通道自動審查（限制最多 5 個 Nits），評論串 @claude 自動推修復 Commit；production-gate.sh 強制具名發佈授權與 Code Owner 合併。')">
+            <rect x="915" y="170" width="190" height="230" rx="12" fill="#fdf4ff" stroke="#d946ef" stroke-width="2" filter="url(#sh)"/>
+            <rect x="915" y="170" width="190" height="36" rx="10" fill="#c026d3"/>
+            <text x="1010" y="193" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Stage 5: DEPLOY</text>
+            <text x="1010" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#86198f">PR Loop &amp; Gates</text>
+            <rect x="928" y="240" width="164" height="34" rx="6" fill="#fff" stroke="#f5d0fe"/>
+            <text x="1010" y="261" text-anchor="middle" font-size="11" fill="#334155">REVIEW.md 三通道 + @claude</text>
+            <rect x="928" y="282" width="164" height="34" rx="6" fill="#fff" stroke="#f5d0fe"/>
+            <text x="1010" y="303" text-anchor="middle" font-size="11" fill="#334155">production-gate.sh 門禁</text>
+            <rect x="928" y="324" width="164" height="34" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+            <text x="1010" y="345" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">👤 Code Owner 核准合併</text>
+            <rect x="935" y="366" width="150" height="24" rx="12" fill="#a21caf"/>
+            <text x="1010" y="382" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Artifact: Audited PR</text>
+          </g>
+
+          <!-- Arrow 5->6 -->
+          <line x1="1105" y1="285" x2="1130" y2="285" stroke="#475569" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+          <!-- Stage 6: Maintain -->
+          <g class="interactive-node" onclick="showInfo('info1', 'Stage 6 — Maintain (維運)', 'bands.yaml 監控生產健康控制帶，越界即自動開立 intent.md 回流至 Stage 1；Claude Security 定期深度弱點掃描防雙向過期；Slack @Claude (Claude Tag) 即時值班 RCA 與 Hotfix。')">
+            <rect x="1135" y="170" width="150" height="230" rx="12" fill="#fff1f2" stroke="#f43f5e" stroke-width="2" filter="url(#sh)"/>
+            <rect x="1135" y="170" width="150" height="36" rx="10" fill="#e11d48"/>
+            <text x="1210" y="193" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Stage 6: MAINTAIN</text>
+            <text x="1210" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#9f1239">Close the Loop</text>
+            <rect x="1145" y="240" width="130" height="34" rx="6" fill="#fff" stroke="#fecdd3"/>
+            <text x="1210" y="261" text-anchor="middle" font-size="11" fill="#334155">bands.yaml 監控</text>
+            <rect x="1145" y="282" width="130" height="34" rx="6" fill="#fff" stroke="#fecdd3"/>
+            <text x="1210" y="303" text-anchor="middle" font-size="11" fill="#334155">Claude Security 掃描</text>
+            <rect x="1145" y="324" width="130" height="34" rx="6" fill="#fff" stroke="#fecdd3"/>
+            <text x="1210" y="345" text-anchor="middle" font-size="11" fill="#334155">@Claude 線上值班</text>
+            <rect x="1148" y="366" width="124" height="24" rx="12" fill="#be123c"/>
+            <text x="1210" y="382" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">Artifact: Incident</text>
+          </g>
+
+          <!-- Shared Foundation Layer: Git + Governance Plane -->
+          <rect x="35" y="450" width="1250" height="135" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+          <text x="660" y="478" text-anchor="middle" font-size="14" font-weight="800" fill="#fbbf24">統一治理底座與版本控制審計層 (Git Audit Trail + Enterprise Governance Plane)</text>
+
+          <rect x="60" y="495" width="275" height="68" rx="8" fill="#1e293b" stroke="#475569"/>
+          <text x="197" y="520" text-anchor="middle" font-size="12" font-weight="700" fill="#38bdf8">Git Committed Artifact Chain</text>
+          <text x="197" y="542" text-anchor="middle" font-size="11" fill="#cbd5e1">誰提出 / AI 產出什麼 / 誰批准 — 永久留痕</text>
+
+          <rect x="360" y="495" width="275" height="68" rx="8" fill="#1e293b" stroke="#475569"/>
+          <text x="497" y="520" text-anchor="middle" font-size="12" font-weight="700" fill="#4ade80">CLAUDE.md + Skills (軟約束)</text>
+          <text x="497" y="542" text-anchor="middle" font-size="11" fill="#cbd5e1">組織最佳實踐、安全規範與踩坑記憶庫</text>
+
+          <rect x="660" y="495" width="275" height="68" rx="8" fill="#1e293b" stroke="#475569"/>
+          <text x="797" y="520" text-anchor="middle" font-size="12" font-weight="700" fill="#fb923c">Hooks + Managed Settings (硬門禁)</text>
+          <text x="797" y="542" text-anchor="middle" font-size="11" fill="#cbd5e1">確定性 Exit 2 攔截、權限白名單與發佈鎖</text>
+
+          <rect x="960" y="495" width="300" height="68" rx="8" fill="#1e293b" stroke="#475569"/>
+          <text x="1110" y="520" text-anchor="middle" font-size="12" font-weight="700" fill="#c084fc">MCP Tools + ZDR VPC 隔離</text>
+          <text x="1110" y="542" text-anchor="middle" font-size="11" fill="#cbd5e1">安全連接 GitHub / Sentry / Datadog 零保留</text>
+
+          <!-- Vertical connectors from stages to foundation -->
+          <g stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3">
+            <line x1="130" y1="400" x2="130" y2="450"/>
+            <line x1="350" y1="400" x2="350" y2="450"/>
+            <line x1="570" y1="400" x2="570" y2="450"/>
+            <line x1="790" y1="400" x2="790" y2="450"/>
+            <line x1="1010" y1="400" x2="1010" y2="450"/>
+            <line x1="1210" y1="400" x2="1210" y2="450"/>
+          </g>
+        </svg>
+      </div>
+      <div class="info-panel" id="info1">
+        <strong>💡 互動說明：</strong>點擊上方任一 Stage 卡片可檢視該階段的詳細架構職責；使用滑鼠滾輪縮放或拖曳平移檢視細節。
+      </div>
+    </section>
+
+    <!-- Architecture Diagram 2 -->
+    <section class="arch-section">
+      <div class="arch-header">
+        <div>
+          <div class="arch-title"><span class="arch-num">架構圖 02</span> 雙層防禦控制面與 Agent 執行環境架構 (Control Plane &amp; Guardrails)</div>
+          <div class="arch-sub">拆解 Claude Code 如何在「軟約束 (Skills)」與「硬門禁 (Hooks)」之間安全調用工具與外部系統</div>
+        </div>
+        <div class="zoom-controls">
+          <button class="z-btn" onclick="zoomSvg('vp2', 1.15)">＋ 放大</button>
+          <button class="z-btn" onclick="zoomSvg('vp2', 0.85)">－ 縮小</button>
+          <button class="z-btn" onclick="resetSvg('vp2')">↺ 重置</button>
+        </div>
+      </div>
+
+      <div class="svg-viewport" id="vp2">
+        <svg viewBox="0 0 1320 500" xmlns="http://www.w3.org/2000/svg">
+          <rect width="1320" height="500" fill="#f8fafc"/>
+          <text x="660" y="34" text-anchor="middle" font-size="17" font-weight="800" fill="#0f172a">企業級雙層防禦控制面：Skills 讓違規罕見，Hooks 讓違規不可能</text>
+
+          <!-- Left: Context & Soft Constraints -->
+          <rect x="40" y="65" width="320" height="390" rx="14" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+          <rect x="40" y="65" width="320" height="38" rx="12" fill="#16a34a"/>
+          <text x="200" y="89" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">第一層：軟約束知識引導 (Soft Guidance)</text>
+
+          <rect x="62" y="122" width="276" height="86" rx="8" fill="#fff" stroke="#86efac"/>
+          <text x="200" y="146" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">CLAUDE.md (專案憲章)</text>
+          <text x="200" y="168" text-anchor="middle" font-size="11" fill="#475569">Commands / Conventions / Architecture</text>
+          <text x="200" y="188" text-anchor="middle" font-size="11" fill="#475569">Things Claude gets wrong (持續累積)</text>
+
+          <rect x="62" y="226" width="276" height="96" rx="8" fill="#fff" stroke="#86efac"/>
+          <text x="200" y="250" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">.claude/skills/*/SKILL.md</text>
+          <text x="200" y="272" text-anchor="middle" font-size="11" fill="#475569">• secure-api-review (資安規範)</text>
+          <text x="200" y="290" text-anchor="middle" font-size="11" fill="#475569">• intent-template (意圖模板)</text>
+          <text x="200" y="308" text-anchor="middle" font-size="11" fill="#475569">• db-migration-policy (資料庫遷移)</text>
+
+          <rect x="62" y="340" width="276" height="94" rx="8" fill="#fff" stroke="#86efac"/>
+          <text x="200" y="364" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">.claude/agents/ (隔離子代理)</text>
+          <text x="200" y="386" text-anchor="middle" font-size="11" fill="#475569">• verifier.md (乾淨上下文黑盒驗收)</text>
+          <text x="200" y="404" text-anchor="middle" font-size="11" fill="#475569">• Git Worktree 多會話並行分工</text>
+          <text x="200" y="422" text-anchor="middle" font-size="11" fill="#475569">• 獨立 Token 視窗防止上下文污染</text>
+
+          <!-- Center: Claude Code Engine -->
+          <rect x="425" y="110" width="270" height="300" rx="16" fill="#1e293b" stroke="#d97706" stroke-width="3"/>
+          <text x="560" y="148" text-anchor="middle" font-size="16" font-weight="800" fill="#fbbf24">Claude Code Agent</text>
+          <text x="560" y="170" text-anchor="middle" font-size="11.5" fill="#cbd5e1">Plan Mode (唯讀規劃) / Auto Mode (執行)</text>
+
+          <rect x="450" y="195" width="220" height="44" rx="8" fill="#334155" stroke="#64748b"/>
+          <text x="560" y="222" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">1. 讀取 Artifact &amp; Skills</text>
+
+          <rect x="450" y="255" width="220" height="44" rx="8" fill="#334155" stroke="#64748b"/>
+          <text x="560" y="282" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">2. 推理與產出 Tool Call</text>
+
+          <rect x="450" y="315" width="220" height="44" rx="8" fill="#334155" stroke="#64748b"/>
+          <text x="560" y="342" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">3. 接收退出碼 / 自我修復</text>
+
+          <text x="560" y="390" text-anchor="middle" font-size="11" fill="#94a3b8">受 Enterprise Managed Settings 鎖定</text>
+
+          <!-- Arrow Left -> Center -->
+          <line x1="360" y1="260" x2="420" y2="260" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arr-dark)"/>
+
+          <!-- Right-Middle: Hard Guardrails (Hooks) -->
+          <rect x="755" y="65" width="245" height="390" rx="14" fill="#fff1f2" stroke="#e11d48" stroke-width="2.5"/>
+          <rect x="755" y="65" width="245" height="38" rx="12" fill="#be123c"/>
+          <text x="877" y="89" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">第二層：硬門禁攔截 (Hooks)</text>
+
+          <rect x="775" y="122" width="205" height="86" rx="8" fill="#fff" stroke="#fda4af"/>
+          <text x="877" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#9f1239">PreToolUse Hook</text>
+          <text x="877" y="168" text-anchor="middle" font-size="11" fill="#475569">保護 tests/** 不被偷改</text>
+          <text x="877" y="188" text-anchor="middle" font-size="11" fill="#be123c" font-weight="700">違規即回傳 Exit 2 物理阻斷</text>
+
+          <rect x="775" y="226" width="205" height="96" rx="8" fill="#fff" stroke="#fda4af"/>
+          <text x="877" y="250" text-anchor="middle" font-size="12" font-weight="700" fill="#9f1239">production-gate.sh</text>
+          <text x="877" y="272" text-anchor="middle" font-size="11" fill="#475569">發佈前核對具名發佈授權</text>
+          <text x="877" y="292" text-anchor="middle" font-size="11" fill="#475569">阻斷無簽核的生產變更</text>
+          <text x="877" y="310" text-anchor="middle" font-size="11" fill="#475569">記錄不可篡改審計日誌</text>
+
+          <rect x="775" y="340" width="205" height="94" rx="8" fill="#fff" stroke="#fda4af"/>
+          <text x="877" y="364" text-anchor="middle" font-size="12" font-weight="700" fill="#9f1239">PostToolUse Hook</text>
+          <text x="877" y="386" text-anchor="middle" font-size="11" fill="#475569">自動執行 Linter / Formatter</text>
+          <text x="877" y="406" text-anchor="middle" font-size="11" fill="#475569">即時掃描外洩金鑰與 PII</text>
+          <text x="877" y="424" text-anchor="middle" font-size="11" fill="#475569">強制回傳驗證證據</text>
+
+          <!-- Arrow Center -> Hooks -->
+          <line x1="695" y1="260" x2="750" y2="260" stroke="#e11d48" stroke-width="2.5" marker-end="url(#arr-rose)"/>
+
+          <!-- Far Right: Execution Targets & MCP -->
+          <rect x="1055" y="65" width="225" height="390" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+          <rect x="1055" y="65" width="225" height="38" rx="12" fill="#1d4ed8"/>
+          <text x="1167" y="89" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">執行目標與 MCP 生態</text>
+
+          <rect x="1075" y="125" width="185" height="68" rx="8" fill="#fff" stroke="#93c5fd"/>
+          <text x="1167" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">本機代碼庫 &amp; Shell</text>
+          <text x="1167" y="174" text-anchor="middle" font-size="11" fill="#475569">Edit / Bash / make test</text>
+
+          <rect x="1075" y="210" width="185" height="68" rx="8" fill="#fff" stroke="#93c5fd"/>
+          <text x="1167" y="237" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">GitHub / CI-CD MCP</text>
+          <text x="1167" y="259" text-anchor="middle" font-size="11" fill="#475569">PR / Actions / Evals</text>
+
+          <rect x="1075" y="295" width="185" height="68" rx="8" fill="#fff" stroke="#93c5fd"/>
+          <text x="1167" y="322" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">觀測性 MCP (唯讀)</text>
+          <text x="1167" y="344" text-anchor="middle" font-size="11" fill="#475569">Sentry / Datadog / Logs</text>
+
+          <rect x="1075" y="380" width="185" height="54" rx="8" fill="#fff" stroke="#93c5fd"/>
+          <text x="1167" y="403" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">Slack / PagerDuty</text>
+          <text x="1167" y="421" text-anchor="middle" font-size="11" fill="#475569">@Claude 線上值班協作</text>
+
+          <!-- Arrow Hooks -> Targets -->
+          <line x1="1000" y1="260" x2="1050" y2="260" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr-dark)"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Architecture Diagram 3 -->
+    <section class="arch-section">
+      <div class="arch-header">
+        <div>
+          <div class="arch-title"><span class="arch-num">架構圖 03</span> 驗證評測流水線與線上異常反饋演化迴圈 (Evals &amp; Self-Healing Pipeline)</div>
+          <div class="arch-sub">呈現從本地 TDD 自檢、CI Continuous Evals、PR Review 循環到線上事故回寫知識庫的完整演化飛輪</div>
+        </div>
+        <div class="zoom-controls">
+          <button class="z-btn" onclick="zoomSvg('vp3', 1.15)">＋ 放大</button>
+          <button class="z-btn" onclick="zoomSvg('vp3', 0.85)">－ 縮小</button>
+          <button class="z-btn" onclick="resetSvg('vp3')">↺ 重置</button>
+        </div>
+      </div>
+
+      <div class="svg-viewport" id="vp3">
+        <svg viewBox="0 0 1320 430" xmlns="http://www.w3.org/2000/svg">
+          <rect width="1320" height="430" fill="#f8fafc"/>
+          <text x="660" y="34" text-anchor="middle" font-size="17" font-weight="800" fill="#0f172a">四重品質與自愈飛輪：每一次失敗都讓系統永久免疫</text>
+
+          <!-- Box 1: Local Loop -->
+          <rect x="40" y="75" width="265" height="220" rx="12" fill="#fff" stroke="#f59e0b" stroke-width="2"/>
+          <rect x="40" y="75" width="265" height="34" rx="10" fill="#d97706"/>
+          <text x="172" y="97" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">1. 本地自我驗證迴圈</text>
+          <text x="60" y="135" font-size="11.5" fill="#1e293b">• 先寫失敗測試並 Commit (TDD)</text>
+          <text x="60" y="162" font-size="11.5" fill="#1e293b">• Hook 封鎖修改 tests/** 目錄</text>
+          <text x="60" y="189" font-size="11.5" fill="#1e293b">• 執行 make test (Non-zero 退出碼)</text>
+          <text x="60" y="216" font-size="11.5" fill="#1e293b">• UI 截圖 Pixel Diff 2~3 輪收斂</text>
+          <text x="60" y="243" font-size="11.5" fill="#1e293b">• 超過 5 輪失敗自動止損上報</text>
+          <rect x="60" y="258" width="225" height="24" rx="6" fill="#fef3c7"/>
+          <text x="172" y="274" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">輸出：綠燈代碼 + 執行證據</text>
+
+          <line x1="305" y1="185" x2="345" y2="185" stroke="#475569" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+          <!-- Box 2: CI Evals -->
+          <rect x="350" y="75" width="275" height="220" rx="12" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+          <rect x="350" y="75" width="275" height="34" rx="10" fill="#2563eb"/>
+          <text x="487" y="97" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">2. CI 持續評測 (Continuous Evals)</text>
+          <text x="370" y="135" font-size="11.5" fill="#1e293b">• 觸發：修改 CLAUDE.md / .claude/**</text>
+          <text x="370" y="162" font-size="11.5" fill="#1e293b">• 排程：每日 02:00 Cron 全量跑批</text>
+          <text x="370" y="189" font-size="11.5" fill="#1e293b">• 20–50 個真實歷史任務 (claude -p)</text>
+          <text x="370" y="216" font-size="11.5" fill="#1e293b">• 四維驗收：Test / Lint / No-Reg / Policy</text>
+          <text x="370" y="243" font-size="11.5" fill="#1e293b">• 低於通過率門檻 (如 90%) 直接阻斷</text>
+          <rect x="370" y="258" width="235" height="24" rx="6" fill="#eff6ff"/>
+          <text x="487" y="274" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">輸出：配置/模型無劣化證明</text>
+
+          <line x1="625" y1="185" x2="665" y2="185" stroke="#475569" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+          <!-- Box 3: PR Review -->
+          <rect x="670" y="75" width="275" height="220" rx="12" fill="#fff" stroke="#a855f7" stroke-width="2"/>
+          <rect x="670" y="75" width="275" height="34" rx="10" fill="#9333ea"/>
+          <text x="807" y="97" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">3. PR Review Loop &amp; 發佈門禁</text>
+          <text x="690" y="135" font-size="11.5" fill="#1e293b">• REVIEW.md：Bugs/Security/Compliance</text>
+          <text x="690" y="162" font-size="11.5" fill="#1e293b">• Cap the nits：瑣碎建議上限 5 條</text>
+          <text x="690" y="189" font-size="11.5" fill="#1e293b">• 評論串 @claude 自動推修復 Commit</text>
+          <text x="690" y="216" font-size="11.5" fill="#1e293b">• 人類 Code Owner 職責分離批准</text>
+          <text x="690" y="243" font-size="11.5" fill="#1e293b">• production-gate.sh 驗明授權發佈</text>
+          <rect x="690" y="258" width="235" height="24" rx="6" fill="#f5f3ff"/>
+          <text x="807" y="274" text-anchor="middle" font-size="11" font-weight="700" fill="#6d28d9">輸出：合規可審計的生產部署</text>
+
+          <line x1="945" y1="185" x2="985" y2="185" stroke="#475569" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+          <!-- Box 4: Production & Self-Healing -->
+          <rect x="990" y="75" width="290" height="220" rx="12" fill="#fff" stroke="#e11d48" stroke-width="2"/>
+          <rect x="990" y="75" width="290" height="34" rx="10" fill="#e11d48"/>
+          <text x="1135" y="97" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">4. 生產監控、掃描與值班自愈</text>
+          <text x="1010" y="135" font-size="11.5" fill="#1e293b">• bands.yaml 監控異常 → 寫 intent.md</text>
+          <text x="1010" y="162" font-size="11.5" fill="#1e293b">• Claude Security 定期弱點掃描</text>
+          <text x="1010" y="189" font-size="11.5" fill="#1e293b">• Slack @Claude 拉取 Sentry/Datadog</text>
+          <text x="1010" y="216" font-size="11.5" fill="#1e293b">• 隔離沙盒驗證 Hotfix → 人類授權</text>
+          <text x="1010" y="243" font-size="11.5" fill="#1e293b">• 自動產出 SRE 5-Whys Postmortem</text>
+          <rect x="1010" y="258" width="250" height="24" rx="6" fill="#fff1f2"/>
+          <text x="1135" y="274" text-anchor="middle" font-size="11" font-weight="700" fill="#be123c">輸出：新 Eval + CLAUDE.md 新規</text>
+
+          <!-- Bottom Feedback Flywheel -->
+          <path d="M 1135 295 L 1135 355 C 1135 370, 1125 375, 1110 375 L 190 375 C 175 375, 172 365, 172 350 L 172 300" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="8,4" marker-end="url(#arr-dark)"/>
+          <path d="M 487 375 L 487 300" fill="none" stroke="#10b981" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arr-dark)"/>
+          <rect x="430" y="360" width="460" height="30" rx="15" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+          <text x="660" y="380" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">♻️ 組織知識演化飛輪：線上事故 → 永久新增 Eval 用例 + 回寫 CLAUDE.md 防再犯</text>
+        </svg>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const transforms = {};
+    function initPanZoom(id) {
+      const vp = document.getElementById(id);
+      const svg = vp.querySelector('svg');
+      transforms[id] = { x: 0, y: 0, s: 1 };
+      let dragging = false, sx = 0, sy = 0;
+
+      vp.addEventListener('mousedown', (e) => {
+        if (e.target.closest('.interactive-node')) return;
+        dragging = true;
+        sx = e.clientX - transforms[id].x;
+        sy = e.clientY - transforms[id].y;
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (!dragging) return;
+        transforms[id].x = e.clientX - sx;
+        transforms[id].y = e.clientY - sy;
+        applyTransform(id);
+      });
+      window.addEventListener('mouseup', () => { dragging = false; });
+      vp.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.1 : 0.9;
+        zoomSvg(id, factor);
+      }, { passive: false });
+    }
+    function applyTransform(id) {
+      const svg = document.getElementById(id).querySelector('svg');
+      const t = transforms[id];
+      svg.style.transform = `translate(${t.x}px, ${t.y}px) scale(${t.s})`;
+    }
+    function zoomSvg(id, factor) {
+      transforms[id].s = Math.max(0.6, Math.min(3.0, transforms[id].s * factor));
+      applyTransform(id);
+    }
+    function resetSvg(id) {
+      transforms[id] = { x: 0, y: 0, s: 1 };
+      applyTransform(id);
+    }
+    function showInfo(panelId, title, desc) {
+      document.getElementById(panelId).innerHTML = `<strong>🔍 ${title}：</strong>${desc}`;
+    }
+    function toggleTheme() {
+      const cur = document.body.getAttribute('data-theme') || 'light';
+      document.body.setAttribute('data-theme', cur === 'light' ? 'dark' : 'light');
+    }
+    ['vp1', 'vp2', 'vp3'].forEach(initPanZoom);
+  </script>
+</body>
+</html>

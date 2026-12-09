@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <title>全篇內容總結 — The AI-Native SDLC Playbook</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --bg-main: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-item: #f8fafc;
+      --border-color: #e2e8f0;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --color-primary: #d97706;
+      --color-primary-hover: #b45309;
+      --color-badge-bg: #fef3c7;
+      --color-badge-text: #92400e;
+      --color-green-bg: #f0fdf4;
+      --color-green-border: #bbf7d0;
+      --color-green-text: #166534;
+      --color-blue-bg: #eff6ff;
+      --color-blue-border: #bfdbfe;
+      --color-blue-text: #1e40af;
+      --color-purple-bg: #f5f3ff;
+      --color-purple-border: #ddd6fe;
+      --color-purple-text: #5b21b6;
+      --color-rose-bg: #fff1f2;
+      --color-rose-border: #fecdd3;
+      --color-rose-text: #9f1239;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -1px rgba(0,0,0,0.04);
+    }
+    [data-theme="dark"] {
+      --bg-main: #0f172a;
+      --bg-card: #1e293b;
+      --bg-item: #334155;
+      --border-color: #475569;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --color-primary: #fbbf24;
+      --color-primary-hover: #f59e0b;
+      --color-badge-bg: #78350f;
+      --color-badge-text: #fde68a;
+      --color-green-bg: #14532d;
+      --color-green-border: #15803d;
+      --color-green-text: #bbf7d0;
+      --color-blue-bg: #1e3a8a;
+      --color-blue-border: #1d4ed8;
+      --color-blue-text: #bfdbfe;
+      --color-purple-bg: #4c1d95;
+      --color-purple-border: #6d28d9;
+      --color-purple-text: #ddd6fe;
+      --color-rose-bg: #881337;
+      --color-rose-border: #be123c;
+      --color-rose-text: #fecdd3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.65;
+      transition: background-color 0.25s, color 0.25s;
+    }
+    /* Unified Top Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+    .logo-icon {
+      width: 30px; height: 30px;
+      background: linear-gradient(135deg, #d97706, #b45309);
+      border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 800; font-size: 15px;
+    }
+    .brand h1 { font-size: 16px; font-weight: 700; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+    .nav-link:hover {
+      background-color: var(--bg-item);
+      color: var(--text-main);
+    }
+    .nav-link.active {
+      background-color: var(--color-badge-bg);
+      color: var(--color-badge-text);
+      border-color: var(--color-primary);
+    }
+    .theme-btn {
+      background: var(--bg-item);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    /* Main Layout */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 32px 24px 80px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      color: #f8fafc;
+      border-radius: 16px;
+      padding: 40px 36px;
+      margin-bottom: 32px;
+      border: 1px solid #334155;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(251, 191, 36, 0.18);
+      color: #fbbf24;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .hero h2 { font-size: 32px; font-weight: 800; margin-bottom: 12px; line-height: 1.25; }
+    .hero p { font-size: 15.5px; color: #cbd5e1; max-width: 900px; margin-bottom: 20px; }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .stat-box {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .stat-num { font-size: 22px; font-weight: 800; color: #fbbf24; }
+    .stat-label { font-size: 12.5px; color: #94a3b8; }
+
+    /* Section */
+    .section {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .section-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title .num {
+      background: var(--color-primary);
+      color: #fff;
+      font-size: 12px;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .section-sub {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    /* SCQA Grid */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--bg-item);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .card h3 { font-size: 15.5px; font-weight: 700; margin-bottom: 8px; color: var(--text-main); }
+    .card p, .card li { font-size: 13.5px; color: var(--text-main); }
+    .card ul { padding-left: 18px; margin-top: 6px; }
+    .card li { margin-bottom: 5px; }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .tag-blue { background: var(--color-blue-bg); color: var(--color-blue-text); border: 1px solid var(--color-blue-border); }
+    .tag-green { background: var(--color-green-bg); color: var(--color-green-text); border: 1px solid var(--color-green-border); }
+    .tag-purple { background: var(--color-purple-bg); color: var(--color-purple-text); border: 1px solid var(--color-purple-border); }
+    .tag-rose { background: var(--color-rose-bg); color: var(--color-rose-text); border: 1px solid var(--color-rose-border); }
+    .tag-amber { background: var(--color-badge-bg); color: var(--color-badge-text); border: 1px solid var(--color-primary); }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td {
+      border: 1px solid var(--border-color);
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--bg-item);
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    code {
+      font-family: Consolas, Menlo, monospace;
+      font-size: 12.5px;
+      background: var(--bg-main);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border-color);
+      color: var(--color-primary);
+    }
+
+    /* Artifact Chain */
+    .chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .chain-node {
+      background: var(--bg-item);
+      border: 2px solid var(--color-primary);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      min-width: 140px;
+    }
+    .chain-node span { display: block; font-size: 11px; font-weight: 500; color: var(--text-muted); margin-top: 2px; }
+    .chain-arrow { font-size: 18px; font-weight: 800; color: var(--color-primary); }
+
+    /* Callout */
+    .callout-green {
+      background: var(--color-green-bg);
+      border: 1px solid var(--color-green-border);
+      color: var(--color-green-text);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-top: 16px;
+      font-size: 13.5px;
+    }
+
+    /* Quick jump footer */
+    .cta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .cta-card {
+      display: block;
+      text-decoration: none;
+      background: var(--bg-item);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+      color: var(--text-main);
+      transition: all 0.2s;
+    }
+    .cta-card:hover {
+      border-color: var(--color-primary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .cta-card h4 { font-size: 15px; font-weight: 700; color: var(--color-primary); margin-bottom: 6px; }
+    .cta-card p { font-size: 13px; color: var(--text-muted); }
+  </style>
+</head>
+<body data-theme="light">
+  <header>
+    <a class="brand" href="index.html">
+      <div class="logo-icon">C</div>
+      <h1>The AI-Native SDLC Playbook 知識庫</h1>
+    </a>
+    <nav class="nav-links">
+      <a class="nav-link" href="index.html">📊 互動簡報 (228頁)</a>
+      <a class="nav-link active" href="summary.html">📝 全篇內容總結</a>
+      <a class="nav-link" href="architecture.html">🏗️ 全域架構圖</a>
+      <a class="nav-link" href="mechatronics_digital_twin.html">⚙️ 機電整合丙級二數位孿生 + 10大UML</a>
+      <button class="theme-btn" onclick="toggleTheme()">🌓 深淺主題</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <span class="hero-badge">Anthropic Official Engineering Guide • 一頁式全篇總結</span>
+      <h2>The AI-Native SDLC Playbook 全篇精華總結</h2>
+      <p>
+        當 AI 寫程式碼的速度比一年前快上數倍，「寫程式」已不再是軟體研發的瓶頸。瓶頸已轉移至 Build 左右兩端的規劃 (Plan)、設計 (Design)、審查測試 (Review/Test)、部署 (Deploy) 與維運 (Maintain)。本頁完整濃縮 Anthropic 官方六大階段、15+ 核心實戰戰術 (Plays)、Committed Artifact 信任鏈與企業治理護欄。
+      </p>
+      <div class="hero-stats">
+        <div class="stat-box"><div class="stat-num">6 大階段</div><div class="stat-label">Plan → Design → Build → Test → Deploy → Maintain 閉環</div></div>
+        <div class="stat-box"><div class="stat-num">6 大產物</div><div class="stat-label">intent.md / spec.md / plan.md / Diff / PR / bands.yaml</div></div>
+        <div class="stat-box"><div class="stat-num">雙層防禦</div><div class="stat-label">Skills (軟約束引導) + Hooks (硬門禁攔截)</div></div>
+        <div class="stat-box"><div class="stat-num">人類負責</div><div class="stat-label">Human-in-the-Loop 關鍵閘門審批與最終問責</div></div>
+      </div>
+    </section>
+
+    <!-- Section 1: 核心痛點與 SCQA -->
+    <section class="section">
+      <div class="section-title"><span class="num">01</span> 核心命題：為什麼傳統 SDLC 已經跟不上 Agentic AI？</div>
+      <div class="section-sub">以麥肯錫 SCQA 邏輯拆解「Code is no longer the bottleneck」的根本轉折</div>
+      <div class="grid-2">
+        <div class="card">
+          <span class="tag tag-blue">S — 情境 (Situation)</span>
+          <h3>編碼速度已實現十倍躍升</h3>
+          <p>企業廣泛導入 Claude Code 等代理式編程工具，數分鐘內即可完成過去數天甚至數週的程式碼實作與 Diff 產出。</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-rose">C — 衝突 (Conflict)</span>
+          <h3>左右兩端閘門全面塞車</h3>
+          <ul>
+            <li><strong>瓶頸外移</strong>：需求排審、資安審查與發佈流程仍以「人類速度」運轉。</li>
+            <li><strong>控制失靈</strong>：逐行人工 Code Review 無法應付暴增十倍的程式碼產出。</li>
+            <li><strong>治理成本暴漲</strong>：例外審批仰賴每週/每月會議，拖垮整體交付。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag tag-amber">Q — 疑問 (Question)</span>
+          <h3>如何兼顧 AI 極速與企業級合規？</h3>
+          <p>受監管企業（金融、醫療、工控）既不能放棄開發速度，也不能放行未經嚴格審查的代碼，該如何重構整個研發生命週期？</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-green">A — 回答 (Answer)</span>
+          <h3>建立 AI-Native SDLC 自主閉環</h3>
+          <p>保留原有的控制目標，但改以 <strong>Committed Artifact</strong> 驅動自動化流轉，以 <strong>Skills + Hooks + Continuous Evals</strong> 內建治理與安全，讓人類專注於高價值閘門裁決。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Committed Artifact 信任鏈 -->
+    <section class="section">
+      <div class="section-title"><span class="num">02</span> 貫穿全篇的核心骨幹：Committed Artifact 信任鏈</div>
+      <div class="section-sub">每個階段都以「寫入 Git 版本控制的 Artifact」作為終點，並自動觸發下一階段；Git 歷史即為不可篡改的法定審計軌跡</div>
+      <div class="chain">
+        <div class="chain-node"><code>intent.md</code><span>Stage 1: 意圖捕獲</span></div>
+        <div class="chain-arrow">→</div>
+        <div class="chain-node"><code>spec.md</code><span>Stage 2: 規格與原型</span></div>
+        <div class="chain-arrow">→</div>
+        <div class="chain-node"><code>plan.md</code><span>Stage 3: 計畫與構建</span></div>
+        <div class="chain-arrow">→</div>
+        <div class="chain-node"><code>Diff &amp; Tests</code><span>Stage 4: 自檢與 Evals</span></div>
+        <div class="chain-arrow">→</div>
+        <div class="chain-node"><code>PR &amp; REVIEW.md</code><span>Stage 5: 審查與門禁部署</span></div>
+        <div class="chain-arrow">→</div>
+        <div class="chain-node"><code>bands.yaml</code><span>Stage 6: 異常閉環回流</span></div>
+      </div>
+      <div class="callout-green">
+        <strong>💡 為什麼早期階段以 Markdown (<code>.md</code>) 為主？</strong> 因為 Markdown 是唯一同時讓「非技術業務主管可直接閱讀批改」且「AI Agent 可精準解析執行」的共同媒介。誰提了需求、Agent 產了什麼、哪位主管核准，全數永久留痕於 Git Commit。
+      </div>
+    </section>
+
+    <!-- Section 3: 傳統 vs AI-Native 六大階段對照表 -->
+    <section class="section">
+      <div class="section-title"><span class="num">03</span> 軟體生命週期六大階段範式轉移總表</div>
+      <div class="section-sub">傳統人工線性交接 vs. Claude AI-Native 閉環協作的完整對照</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:13%">階段 Stage</th>
+              <th style="width:27%">傳統 SDLC (人類瓶頸)</th>
+              <th style="width:35%">AI-Native SDLC (Claude 賦能)</th>
+              <th style="width:25%">核心 Artifact 與控制點</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Plan</strong><br>規劃</td>
+              <td>口頭溝通、漫長 PRD 撰寫、排隊等 PM 轉譯想法。</td>
+              <td>非技術人員直接與 Claude 腦力激盪，由 AI 追問邊界與約束，自動生成結構化原型規格。</td>
+              <td><code>intent.md</code><br>Product Owner 審查後 Commit</td>
+            </tr>
+            <tr>
+              <td><strong>2. Design</strong><br>設計</td>
+              <td>架構師手寫設計文件、等待安全與合規委員會排會審查。</td>
+              <td>載入企業安全/架構 Skills，依據 <code>intent.md</code> 生成技術規格與可點擊互動原型，提前驗證設計。</td>
+              <td><code>spec.md</code> + 原型<br>架構師 / 資安負責人核准</td>
+            </tr>
+            <tr>
+              <td><strong>3. Build</strong><br>建置</td>
+              <td>工程師逐行手寫代碼，靠個人記憶遵守團隊規範與避免踩坑。</td>
+              <td>預設啟動 <strong>Plan Mode</strong> 產出計畫，核准後以 <strong>Auto Mode</strong> 實作；搭配 <code>CLAUDE.md</code>、Skills、Hooks 與 Subagents 並行分工。</td>
+              <td><code>plan.md</code>, <code>CLAUDE.md</code><br><code>SKILL.md</code>, <code>PreToolUse</code> Hooks</td>
+            </tr>
+            <tr>
+              <td><strong>4. Test</strong><br>測試</td>
+              <td>寫完後交給 QA 手動點測，修改 Prompt/規則毫無回歸度量。</td>
+              <td>本地給予單一退出碼 <strong>Feedback Loop</strong>（TDD 先寫失敗測試 + 視覺截圖對比）；CI 跑 20–50 真實任務的 <strong>Continuous Evals</strong>。</td>
+              <td><code>make test</code> / Verification Block<br><code>agent-evals.yml</code> (Pass-Rate Gate)</td>
+            </tr>
+            <tr>
+              <td><strong>5. Deploy</strong><br>部署</td>
+              <td>人工逐行 Code Review 積壓、手動部署易出錯、合規審查慢。</td>
+              <td><code>REVIEW.md</code> 執行 Bugs/Security/Compliance 三通道審查 + <code>@claude</code> 評論串修復；<code>production-gate.sh</code> 強制具名發佈授權。</td>
+              <td><code>REVIEW.md</code>, <code>settings.json</code><br><code>production-gate.sh</code> + Code Owner</td>
+            </tr>
+            <tr>
+              <td><strong>6. Maintain</strong><br>維運</td>
+              <td>深夜警報轟炸、手動翻查上萬行日誌、一次性靜態弱點掃描過期。</td>
+              <td><code>bands.yaml</code> 控制帶超標自動回寫 <code>intent.md</code> 閉環自愈；Claude Security 定期掃描；Slack <code>@Claude</code> 即時值班除錯與覆盤。</td>
+              <td><code>bands.yaml</code>, Incident Record<br>Claude Security &amp; Claude Tag</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 4: 六大階段核心 Plays 詳解 -->
+    <section class="section">
+      <div class="section-title"><span class="num">04</span> 六大階段全套實戰戰術 (All Plays) 精華清單</div>
+      <div class="section-sub">涵蓋原著每一個實作 Play 的核心機制、設定檔與治理要點</div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag tag-blue">Stage 1 • Plan</span>
+          <h3>1. Capture as <code>intent.md</code></h3>
+          <p>需求發起人（業務、客服、營運或系統警報）無需懂 Git，在 claude.ai / Cowork 用口語與 Claude 對話，透過模板 Skill 產出包含 Problem、Proposed Outcome、Affected Systems、Constraints 與 Open Questions 的 <code>intent.md</code>，經 PO 審閱後提交。</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-purple">Stage 2 • Design</span>
+          <h3>2. Requirements &amp; Design (<code>spec.md</code>)</h3>
+          <p>讀取 <code>intent.md</code> 並同步載入架構、安全、合規 Skills，產出完整技術規格 <code>spec.md</code> 與可點擊原型（UI/API Mock）。將傳統「事後資安審查」左移至設計階段，在寫第一行正式代碼前消滅歧義。</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-green">Stage 3 • Build</span>
+          <h3>3. Plan Mode → Auto Mode</h3>
+          <p><strong>Plan Mode</strong> 設為預設起點：先唯讀探索代碼庫並寫出 <code>plan.md</code>（異動檔案、作業順序、風險、驗證方式），人類批准後再切換至 <strong>Auto Mode</strong> 高速實作，大幅降低走偏重工的成本。</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-green">Stage 3 • Build</span>
+          <h3>4. <code>CLAUDE.md</code> 專案憲章</h3>
+          <p>置於專案根目錄的活文檔，精簡涵蓋四大區塊：<code>Commands</code>（建置測試指令）、<code>Conventions</code>（命名與風格）、<code>Architecture</code>（系統邊界）與 <code>Things Claude gets wrong</code>（踩坑記憶庫，越用越聰明）。</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-green">Stage 3 • Build</span>
+          <h3>5. Skills 組織知識軟約束</h3>
+          <p>存於 <code>.claude/skills/*/SKILL.md</code>，封裝企業安全 API 規範、資料庫遷移原則或法遵條文。當任務相關時由 Claude 自動載入，讓違規行為「極其罕見」。</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-green">Stage 3 • Build</span>
+          <h3>6. Hooks 建置期硬門禁</h3>
+          <p>確定性的本機腳本（<code>PreToolUse</code> / <code>PostToolUse</code>）。攔截禁止碰觸的檔案、阻斷危險命令、或保護測試檔不被偷改（回傳 Exit Code 2 直接阻斷），讓違規「完全不可能」。</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-green">Stage 3 • Build</span>
+          <h3>7. Parallel Sessions &amp; Subagents</h3>
+          <p>透過 Git Worktree 多開會話並行推進獨立功能，並定義獨立子代理（如 <code>.claude/agents/verifier.md</code>）在乾淨未污染的 Context 中扮演黑盒驗證員進行終端驗收。</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-amber">Stage 4 • Test</span>
+          <h3>8. Feedback Loops 自我驗證</h3>
+          <p>在 <code>CLAUDE.md</code> 加入 Verification Block，將測試打包為單一非零退出碼指令（如 <code>make test</code>）。修 Bug 嚴守 <strong>TDD 鐵律</strong>：先寫失敗測試並 Commit，再用 Hook 保護測試，只准修業務代碼至全綠。</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-amber">Stage 4 • Test</span>
+          <h3>9. Continuous Evals in CI</h3>
+          <p>挑選 20–50 個真實歷史任務建立評測集，每當 <code>CLAUDE.md</code>、Skills 或 Hooks 異動（以及夜間定時）由 GitHub Actions 非互動執行 <code>claude -p</code>，通過率低於門檻即阻斷 PR；每次線上事故都轉化為新 Eval。</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-purple">Stage 5 • Deploy</span>
+          <h3>10. PR Review Loop (<code>REVIEW.md</code>)</h3>
+          <p>以 <code>REVIEW.md</code> 定義三道審查（Bugs / Security / Compliance）與 <strong>Cap the nits</strong>（最多報 5 個細節雜訊）。審查者或作者在評論串 <code>@claude</code> 即可自動推送修復 Commit，但最終 Merge 仍強制由具名人類 Code Owner 批准。</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-purple">Stage 5 • Deploy</span>
+          <h3>11. Approval Gates &amp; Managed Settings</h3>
+          <p>透過 <code>.claude/settings.json</code> 掛載 <code>production-gate.sh</code>，發佈生產環境前強制檢查具名發佈授權碼；企業管理員可部署 Managed Settings 統一鎖定安全政策與權限邊界。</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-rose">Stage 6 • Maintain</span>
+          <h3>12. Closing the Loop (<code>bands.yaml</code>)</h3>
+          <p>在 <code>bands.yaml</code> 定義系統健康控制帶（如錯誤率、延遲、CI 失敗率）。一旦指標越界，系統自動開立草稿 <code>intent.md</code> 回流至 Stage 1，經人類確認後啟動自動修復閉環。</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-rose">Stage 6 • Maintain</span>
+          <h3>13. Recurring Codebase Scans</h3>
+          <p>安全掃描面臨「雙向過期」：代碼每週都在變、模型智力每半年躍遷一次。導入 Claude Security 定期深度語境掃描，發掘傳統 SAST 看不見的跨模組商業邏輯漏洞並附帶 PoC 驗證補丁。</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-rose">Stage 6 • Maintain</span>
+          <h3>14. Claude on Call (Claude Tag)</h3>
+          <p>將 Claude 接入 Slack / PagerDuty，深夜事故在頻道 <code>@Claude</code> 即可透過 MCP 同步拉取 Sentry / Datadog / Git Diff，秒級完成根因分析 (RCA)、沙盒驗證 Hotfix、自動撰寫 Postmortem 並回寫 <code>CLAUDE.md</code> 防止再犯。</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-blue">Enterprise • Governance</span>
+          <h3>15. 企業治理與模組化轉型</h3>
+          <p>堅持零資料保留 (ZDR)、VPC 私有端點、職責分離 (SoD) 與 DORA 效能指標（捨棄 LOC）。無需一次大翻修，可依組織痛點模組化導入，從個人 Plan Mode 演進至企業自主閉環。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: 延伸閱讀與跨頁連結 -->
+    <section class="section">
+      <div class="section-title"><span class="num">05</span> 探索本知識庫完整頁面</div>
+      <div class="section-sub">點擊下方卡片前往架構圖、完整實戰案例與 228 頁互動簡報</div>
+      <div class="cta-grid">
+        <a class="cta-card" href="architecture.html">
+          <h4>🏗️ 全域架構圖 (Architecture) →</h4>
+          <p>互動式可縮放 SVG 架構圖，視覺化呈現 6 大階段閉環、雙層防禦控制面與 Artifact 流水線。</p>
+        </a>
+        <a class="cta-card" href="mechatronics_digital_twin.html">
+          <h4>⚙️ 機電整合丙級二數位孿生實戰 + 10大UML →</h4>
+          <p>將本 Playbook 完整套用至 C# / Visual Studio 2026 PC-Based 機電整合丙級第二題到數位孿生開發，內含 01–10 完整程式流程與 UML 圖表。</p>
+        </a>
+        <a class="cta-card" href="index.html">
+          <h4>📊 228 頁互動教學簡報系統 →</h4>
+          <p>進入雙模式互動簡報：大綱心智圖 + 20 章節 220 頁深度技術拆解與實務類比卡片。</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function toggleTheme() {
+      const cur = document.body.getAttribute('data-theme') || 'light';
+      document.body.setAttribute('data-theme', cur === 'light' ? 'dark' : 'light');
+    }
+  </script>
+</body>
+</html>
