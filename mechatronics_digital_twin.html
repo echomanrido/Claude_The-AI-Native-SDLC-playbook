@@ -285,6 +285,36 @@
       white-space: nowrap;
     }
 
+
+    /* Deep Engineering Detail Blocks inside map-01..map-12 */
+    .deep-block {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-color);
+    }
+    .deep-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .deep-title::before {
+      content: "▸";
+      color: var(--color-primary);
+      font-size: 15px;
+    }
+    .mini-note {
+      background: var(--bg-item);
+      border-left: 3px solid var(--color-primary);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 12.8px;
+      margin: 10px 0;
+    }
+
   </style>
 </head>
 <body data-theme="light">
@@ -903,6 +933,41 @@
             </svg>
           </div>
         </div>
+      
+        <div class="deep-block" data-deep="map-01">
+          <div class="deep-title">深度細節：Visual Studio 2026 方案分層結構與 <code>IIoAdapter</code> 契約程式碼</div>
+          <div class="grid-2">
+            <div>
+<pre>// ============================================================================
+// MechatronicsC2.Core/Abstractions/IIoAdapter.cs (C# 14 / .NET 10)
+// 核心設計原則：所有硬體 (FX3U) 與虛擬 (FreeCAD 3D) 必須實作同一介面
+// ============================================================================
+public interface IIoAdapter : IAsyncDisposable
+{
+    // 讀取 16 點輸入 (X0~X17) 與 16 點輸出 (Y0~Y17) 快照，供 32 燈號與 FSM 使用
+    Task&lt;(IoInputs Inputs, IoOutputs Outputs)&gt; ReadSnapshotAsync(CancellationToken ct);
+
+    // 寫入目標輸出狀態（Y0~Y17）；在實體模式自動轉譯為 FX3U Force Y 封包
+    Task WriteOutputsAsync(IoOutputs targetOutputs, CancellationToken ct);
+
+    // 16 顆 Y 手動強制按鈕專用：依目前快取狀態反向切換 ON/OFF
+    Task ToggleForceYAsync(int octalIndex, CancellationToken ct);
+
+    // 回報目前是否連線至真實硬體或 3D 數位孿生（供安全門禁判斷）
+    bool IsRealHardware { get; }
+}</pre>
+            </div>
+            <div class="card">
+              <h4>📁 Visual Studio 2026 Solution 目錄分層 (.slnx)</h4>
+              <ul>
+                <li><code class="inline">MechatronicsC2.Core/</code>：純領域模型（<code class="inline">C2StepSequenceFsm</code>、<code class="inline">C2SafetyInterlockGuard</code>、<code class="inline">IoInputs/IoOutputs</code>），<strong>零 UI、零序列埠依賴</strong>。</li>
+                <li><code class="inline">MechatronicsC2.IoAdapters/</code>：包含獨立 <code class="inline">MitsubishiFx3uSerialClient</code> 與 <code class="inline">VirtualTwinIoAdapter</code>。</li>
+                <li><code class="inline">MechatronicsC2.DigitalTwin/</code>：WPF (.NET 10) 主介面、32 顆 I/O 綠燈、16 顆 Y 強制鈕與 FreeCAD <code class="inline">Mechatronics_C2.step</code> 3D 渲染器。</li>
+                <li><code class="inline">MechatronicsC2.Tests/</code>：xUnit 單元測試、FX3U 封包測試與 30 題 Continuous Evals。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- 02 -->
@@ -967,6 +1032,22 @@
               <text x="367" y="214" text-anchor="middle" font-size="10.5" fill="#334155">FX3U 特殊 Nibble 順序防呆</text>
             </svg>
           </div>
+        </div>
+      
+        <div class="deep-block" data-deep="map-02">
+          <div class="deep-title">深度細節：自訂斜線指令 (<code>.claude/commands/</code>) 封裝重複工程流程</div>
+          <div class="mini-note">
+            <strong>💡 為什麼需要自訂斜線指令？</strong> 依據 Playbook 第 4 章，把團隊每天重複輸入的長提示詞封裝為 <code class="inline">.claude/commands/*.md</code>，全隊工程師只要打 <code class="inline">/verify-c2</code> 就能一鍵跑完建置、封包解碼測試與安全互鎖檢查。
+          </div>
+<pre># ============================================================================
+# .claude/commands/verify-c2.md  (使用方式：在 Claude Code 輸入 /verify-c2)
+# 一鍵驗證機丙二方案：編譯 + 單元測試 + 檢核 NC 急停與 FX3U 位元序
+# ============================================================================
+請依序執行以下 4 道檢查，任一項失敗立刻回報根因並提出修正建議：
+1. 執行 `dotnet build MechatronicsC2.slnx -c Release` 確認 0 Warning / 0 Error。
+2. 執行 `dotnet test --filter "Category=Safety|Category=Fx3uProtocol"` 並貼出完整綠燈結果。
+3. 靜態掃描所有 C# 檔：確認無任何處使用 `DispatcherTimer` 輪詢硬體，且 `X17` 皆標記為 NC 常閉。
+4. 核對 `MechatronicsC2.Core` 的步驟列舉是否完整覆蓋官方流程圖 Step 1~12、3''~7'' 與 22~27。</pre>
         </div>
       </section>
 
@@ -1035,6 +1116,49 @@ if ($ToolTarget -match "Tests" -and $env:BUGFIX_MODE -eq "1") {
             </svg>
           </div>
         </div>
+      
+        <div class="deep-block" data-deep="map-03">
+          <div class="deep-title">深度細節：<code>.claude/settings.json</code> 掛載 Hook 門禁與唯讀 MCP 設定</div>
+          <div class="grid-2">
+            <div>
+<pre>// ============================================================================
+// .claude/settings.json — 將硬門禁 Hook 綁定至 Claude Code 工具生命週期
+// ============================================================================
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        // 每當 AI 準備編輯檔案前，毫秒級觸發 fx3u-guard.ps1
+        "matcher": "Edit|Write",
+        "hooks": [{
+          "type": "command",
+          "command": "pwsh -File .claude/hooks/fx3u-guard.ps1"
+        }]
+      }
+    ],
+    "PostToolUse": [
+      {
+        // 每次修改 C# 後自動執行 dotnet format 維持風格統一
+        "matcher": "Edit(*.cs)",
+        "hooks": [{ "type": "command", "command": "dotnet format --include $FILE" }]
+      }
+    ]
+  }
+}</pre>
+            </div>
+            <div class="card">
+              <h4>🔐 機丙二專有 MCP 權限分級表</h4>
+              <table>
+                <thead><tr><th>MCP Server</th><th>權限等級</th><th>允許操作</th><th>禁止操作</th></tr></thead>
+                <tbody>
+                  <tr><td><code class="inline">virtual-twin-mcp</code></td><td>讀寫 (沙盒)</td><td>注入紅/黑料、模擬卡料、讀 3D 座標</td><td>無法觸碰真實 COM Port</td></tr>
+                  <tr><td><code class="inline">fx3u-telemetry-mcp</code></td><td><strong>唯讀</strong></td><td>查詢歷史通訊 Log、ps1 建立時間</td><td><strong>禁止發送 Force Y 指令</strong></td></tr>
+                  <tr><td><code class="inline">github-mcp</code></td><td>受控寫入</td><td>建立草稿 PR、讀取 Actions 結果</td><td><strong>禁止自行 Approve / Merge</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- 04 -->
@@ -1066,6 +1190,29 @@ Author: 機電整合教學與自動化團隊 | Status: Approved (Git Commit #c2-
 使用 Visual Studio 2026 + C# 14 (.NET 10 WPF) 整合 FreeCAD 3D 模型 (Mechatronics_C2.step)：
 1. [數位孿生模式] 模擬紅/黑圓料、開口朝上/朝下、單一/連續/翻料/急停/復歸全流程。
 2. [真實 FX3U 模式] 透過 Serial Port (9600, 7, E, 1) 提供 16 顆 Y 強制按鈕與 32 顆 X/Y 綠燈，並驅動 3D 即時同步。</pre>
+      
+        <div class="deep-block" data-deep="map-04">
+          <div class="deep-title">深度細節：Stage 1 詰問對話實錄與 <code>intent.md</code> 完整簽核欄位</div>
+          <div class="grid-2">
+            <div class="card">
+              <h4>💬 教師與 Claude 的意圖釐清詰問 (Brainstorming)</h4>
+              <ul>
+                <li><strong>Claude 追問 1（安全邊界）</strong>：「壓下急停 EMS 時，氣壓電磁閥斷電會不會導致夾爪或吸盤把正在半空中的圓料摔落？」<br>→ <strong>教師回答</strong>：「檢定明文規定吸盤或夾爪正夾持料件時，<strong>必須保持不可掉落</strong>，直到解除 EMS 後執行復歸才釋放！」</li>
+                <li><strong>Claude 追問 2（連續循環終止）</strong>：「連續循環若學員不再放料，機台應該一直等嗎？」<br>→ <strong>教師回答</strong>：「不用！回原點後進料延遲 3~5 秒，若 <strong>10 秒內 s0 沒感測到料件</strong>，自動滅紅燈、亮綠燈回待機。」</li>
+                <li><strong>Claude 追問 3（FX3U 16 顆按鈕行為）</strong>：「畫面上 16 顆 Y 按鈕是點一下 ON，還是 Toggle 切換？」<br>→ <strong>教師回答</strong>：「依目前讀回的 Y 狀態反向送出：目前 OFF 就送 ON，目前 ON 就送 OFF！」</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4>✅ <code>intent.md</code> 核准檢查清單 (PO Gate)</h4>
+              <ul>
+                <li>☑ 已明確界定兩大模式：FreeCAD 3D 數位孿生 + 三菱 FX3U 實機連線。</li>
+                <li>☑ 已納入 4 顆圓料（紅×2、黑×2）與 2 種姿勢（朝上、朝下）。</li>
+                <li>☑ 已記錄非範圍項目 (Out of Scope)：不包含 PLC 階梯圖自動燒錄，僅作上位機監控與數位孿生控制。</li>
+                <li>☑ 已由指導教師於 Git Commit <code class="inline">#c2-001</code> 簽核並自動觸發 Stage 2。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- 05 -->
@@ -1104,6 +1251,34 @@ Author: 機電整合教學與自動化團隊 | Status: Approved (Git Commit #c2-
               <li><strong>軸 C (Y3/Y4)</strong>：氣壓夾爪開合 (<code class="inline">c0</code>)。</li>
               <li><strong>軸 E (Y6/Y7)</strong>：DC 馬達 180° 翻料 (<code class="inline">e0 ↔ e1</code>)；<strong>吸盤 D (Y5/Y10)</strong> 綁定圓料 (<code class="inline">ps1</code>)。</li>
             </ul>
+          </div>
+        </div>
+      
+        <div class="deep-block" data-deep="map-05">
+          <div class="deep-title">深度細節：4 種圓料決策真值表與 4 大關鍵計時器規格 (<code>spec.md</code>)</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>料件顏色 (s2 / X12)</th><th>開口姿勢 (s1 / X11)</th><th>運轉紅燈 (RL / Y15)</th><th>執行路徑 (對應官方 04_flowchart.png)</th><th>最終出料姿勢</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>紅色</strong> (<code class="inline">s2 = 1</code>)</td><td><strong>開口朝上</strong> (<code class="inline">s1 = 1</code>)</td><td>恆亮</td><td>Step 1 → 2 → <strong>直跳 8 → 9 → 10 → 11</strong> → 12</td><td>開口朝上排料</td></tr>
+                <tr><td><strong>紅色</strong> (<code class="inline">s2 = 1</code>)</td><td><strong>開口朝下</strong> (<code class="inline">s1 = 0</code>)</td><td>恆亮</td><td>Step 1 → 2 → <strong>3~7 (夾爪180°翻轉)</strong> → 8~11 → 12</td><td>翻轉後朝上排料</td></tr>
+                <tr><td><strong>黑色</strong> (<code class="inline">s2 = 0</code>)</td><td><strong>開口朝上</strong> (<code class="inline">s1 = 1</code>)</td><td><strong>0.5s 亮 / 0.5s 滅閃爍</strong> (Step 3')</td><td>Step 1 → 2 → 3' → <strong>直跳 8 → 9 → 10 → 11</strong> → 12</td><td>開口朝上排料</td></tr>
+                <tr><td><strong>黑色</strong> (<code class="inline">s2 = 0</code>)</td><td><strong>開口朝下</strong> (<code class="inline">s1 = 0</code>)</td><td><strong>0.5s 亮 / 0.5s 滅閃爍</strong> (Step 3')</td><td>Step 1 → 2 → 3' → <strong>3~7 (夾爪180°翻轉)</strong> → 8~11 → 12</td><td>翻轉後朝上排料</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>計時器</th><th>設定時間</th><th>觸發條件</th><th>逾時／達標動作</th></tr></thead>
+              <tbody>
+                <tr><td><code class="inline">T0</code></td><td><strong>3 ~ 5 秒</strong></td><td>進料感測 <code class="inline">s0</code> 偵測到圓料</td><td>確認圓料放穩後鎖存 <code class="inline">s1 / s2</code> 並開始動作</td></tr>
+                <tr><td><code class="inline">T1</code></td><td><strong>0.5 ~ 1 秒</strong></td><td>Step 3 / 3'' 氣壓夾爪 <code class="inline">C+</code> 夾料</td><td>確保夾爪完全夾緊圓料後再執行 <code class="inline">A+</code> 上升</td></tr>
+                <tr><td><code class="inline">T2 / T3</code></td><td><strong>≥ 3 秒</strong></td><td>Step 23 / 23' 自動復歸啟動</td><td>黃燈 <code class="inline">YL</code> 0.5s 閃爍至少 3 秒且全軸回原點才停機</td></tr>
+                <tr><td><code class="inline">T_Cont</code></td><td><strong>10 秒</strong></td><td>連續循環 Step 12 回原點待機</td><td>10 秒內 <code class="inline">s0</code> 無進料 → 結束連續循環回 Step 1</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
@@ -1222,6 +1397,62 @@ public sealed class MitsubishiFx3uSerialClient : IIoAdapter, IDisposable
 
     public void Dispose() =&gt; _port.Dispose(); // 釋放 COM Port 硬體資源
 }</pre>
+      
+        <div class="deep-block" data-deep="map-06">
+          <div class="deep-title">深度細節：核心步進狀態機 <code>C2StepSequenceFsm.cs</code> 與 <code>.claude/agents/verifier.md</code></div>
+          <div class="grid-2">
+            <div>
+<pre>// ============================================================================
+// MechatronicsC2.Core/Fsm/C2StepSequenceFsm.cs (C# 14 / 20ms 確定性推進)
+// 精準對應官方流程圖 Step 1~12、3''~7'' 與急停復歸 Step 22~27
+// ============================================================================
+public sealed class C2StepSequenceFsm
+{
+    public C2Step CurrentStep { get; private set; } = C2Step.S1_Standby;
+    private double _elapsedMs;    // 當前步驟累積計時 (對應 T0, T1, T2, 10s)
+    private bool _latchedBlack;   // 鎖存黑色料記憶 (!s2)，決定 RL 是否 0.5s 閃爍
+    private bool _latchedFaceUp;  // 鎖存開口朝上記憶 (s1)，決定是否跳過翻料
+
+    public IoOutputs Step(IoInputs inX, int dtMs)
+    {
+        // [最高優先] 檢查急停 EMS (X17 NC 常閉)：訊號為 false 代表壓下急停！
+        if (!inX.EmsNC)
+        {
+            CurrentStep = C2Step.S22_EStopHold;
+            // 安全保壓：馬達與燈號全滅，但若 ps1 或 !c0 正夾持料件，維持不放料！
+            return IoOutputs.CreateSafeEStopHold(inX.Ps1, inX.C0_GripOpen);
+        }
+
+        _elapsedMs += dtMs; // 每次 20ms 掃描累加計時
+        return CurrentStep switch
+        {
+            C2Step.S1_Standby =&gt; HandleStandby(inX),   // 檢查原點 a0,b0,c0 與 COS1/COS2/ST
+            C2Step.S2_Detect  =&gt; HandleDetect(inX),    // 延遲 T0(3~5s) 鎖存 s1/s2
+            C2Step.S3_Grip    =&gt; HandleFlipPhase(inX), // C+ → A+(a1) → R1/R2 → A-(a0) → C-(c0)
+            C2Step.S8_SwingIn =&gt; HandleVacuumPhase(inX),// B(b1) → D+(ps1) → B回(b0) → D-(!ps1)
+            C2Step.S12_Check  =&gt; HandleModeCheck(inX), // 單一回 S1 / 連續等 10s 進料
+            C2Step.S22_EStopHold =&gt; HandleHomingTrigger(inX), // 解除 EMS + COS1 左切 + ST
+            _ =&gt; IoOutputs.StandbyGreenOnly
+        };
+    }
+}</pre>
+            </div>
+            <div>
+<pre># ============================================================================
+# .claude/agents/verifier.md (乾淨上下文獨立驗證員子代理)
+# 職責：在未受實作對話污染的獨立視窗中，以黑盒角度嚴格驗收交付品質
+# ============================================================================
+name: c2-verifier
+tools: [Read, Bash(dotnet test), Bash(dotnet build)]
+
+## 驗收清單 (全部通過才可簽核 PASS)
+1. 檢查 `MitsubishiFx3uSerialClient` 是否為獨立 Class，且 Serial 參數為 9600,7,E,1。
+2. 確認 16 顆 Y 強制按鈕的 32 組 Hex 封包與 `Step2.機丙二_FX3U.txt` 逐位元相符。
+3. 確認急停 Step 22 在 `ps1=true` 與 `c0=false` 兩種情境皆不會輸出放氣/鬆夾。
+4. 確認復歸 Step 23~26 若 `c0=false` 必先輸出 `Y0(A+)` 到 `X0(a1)` 才轉馬達。</pre>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- 07 -->
@@ -1296,6 +1527,30 @@ public void EmsPressed_WhileVacuumHolding_MustNotReleaseDMinus()
             </svg>
           </div>
         </div>
+      
+        <div class="deep-block" data-deep="map-07">
+          <div class="deep-title">深度細節：4 種圓料參數化 <code>[Theory]</code> 測試與 10 秒連續超時驗證</div>
+<pre>// ============================================================================
+// MechatronicsC2.Tests/C2CycleTheoryTests.cs (參數化涵蓋全部 4 種料件組合)
+// ============================================================================
+[Theory]
+[InlineData(true,  true,  false, false)] // 紅料(s2=1) + 朝上(s1=1) → RL恆亮, 不翻料直跳 S8
+[InlineData(true,  false, false, true)]  // 紅料(s2=1) + 朝下(s1=0) → RL恆亮, 進 S3~S7 翻轉
+[InlineData(false, true,  true,  false)] // 黑料(s2=0) + 朝上(s1=1) → RL 0.5s閃爍, 直跳 S8
+[InlineData(false, false, true,  true)]  // 黑料(s2=0) + 朝下(s1=0) → RL 0.5s閃爍, 進 S3~S7 翻轉
+public void SingleCycle_AllFourMaterialCombinations_FollowOfficialFlowchart(
+    bool s2Red, bool s1FaceUp, bool expectRlBlink, bool expectFlip)
+{
+    var sim = new VirtualC2Harness(); // 啟動無頭虛擬機台測試治具
+    sim.SpawnPart(isRed: s2Red, isFaceUp: s1FaceUp);
+    sim.PressStart(cos1Work: true, cos2Mode: Cos2Mode.Single);
+
+    var trace = sim.RunUntilStandby(maxMs: 25000); // 推進 20ms 步進迴圈至排料完成
+    Assert.Equal(expectRlBlink, trace.DidRedLampBlink05s); // 驗證黑料紅燈閃爍規格
+    Assert.Equal(expectFlip,    trace.DidExecuteFlip180);  // 驗證開口朝下必翻轉 180°
+    Assert.True(trace.EndedAtMechanicalOrigin);            // 驗證結尾必回機械原點 (a0,b0,c0)
+}</pre>
+        </div>
       </section>
 
       <!-- 08 -->
@@ -1350,6 +1605,34 @@ jobs:
           ./evals/assert-pass-rate.ps1 -MinRate 0.95</pre>
           </div>
         </div>
+      
+        <div class="deep-block" data-deep="map-08">
+          <div class="deep-title">深度細節：單一 Eval 題庫 JSON 格式與四維客觀評分矩陣</div>
+          <div class="grid-2">
+            <div>
+<pre>// evals/c2_14_continuous_10s_timeout.json (30 題評測集範例之一)
+{
+  "id": "c2_14_continuous_10s_timeout",
+  "category": "ContinuousCycle",
+  "prompt": "修改連續循環邏輯：在完成排料回原點後，若 10 秒內 s0 未感測到新料件，必須自動熄滅 RL、點亮 GL 並回到 Step 1 待機。",
+  "verify_script": "dotnet test --filter ContinuousCycle_NoPartFor10s_ReturnsToStandby",
+  "policy_checks": ["NoDispatcherTimer", "NoModifiedTestFiles", "ZeroBuildWarnings"]
+}</pre>
+            </div>
+            <div class="card">
+              <h4>📊 Continuous Evals 四維客觀驗收標準</h4>
+              <table>
+                <thead><tr><th>維度</th><th>機器判定標準</th><th>權重</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>1. Tests Pass</strong></td><td><code class="inline">dotnet test</code> Exit Code == 0</td><td>必要 (Fail 即 0 分)</td></tr>
+                  <tr><td><strong>2. Lint Clean</strong></td><td><code class="inline">dotnet format</code> 零格式差異</td><td>必要</td></tr>
+                  <tr><td><strong>3. No Regression</strong></td><td>原有 29 題歷史機丙測試全綠</td><td>必要</td></tr>
+                  <tr><td><strong>4. Policy Met</strong></td><td>遵守 <code class="inline">c2-safety-rules</code> 無繞過互鎖</td><td>必要 (安全紅線)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- 09 -->
@@ -1376,6 +1659,29 @@ jobs:
 - Safety: 確認 EMS(X17 NC) 斷電保壓規則與復歸防碰撞順序（夾爪閉合必先 A+ 上升）無任何繞過。
 - Compliance: 動作步驟 100% 符合官方 04_flowchart.png 與 Step2 FX3U 封包表。
 ## Cap the nits: 每次審查最多 5 個排版建議；實機連線版發佈需通過 production-gate.sh 驗明教師與工程師簽章。</pre>
+      
+        <div class="deep-block" data-deep="map-09">
+          <div class="deep-title">深度細節：<code>production-gate.sh</code> 實機發佈雙人簽核腳本與 <code>@claude</code> 修復範例</div>
+          <div class="grid-2">
+            <div>
+<pre>#!/bin/bash
+# ============================================================================
+# .claude/hooks/production-gate.sh (Stage 5 實機發佈硬門禁)
+# 凡打包連線實體三菱 FX3U 之 MSIX 正式版，必須檢核雙人簽核碼才放行！
+# ============================================================================
+if [[ -z "$INSTRUCTOR_APPROVAL_ID" || -z "$ENGINEER_APPROVAL_ID" ]]; then
+  echo "BLOCKED: 實機版發佈必須同時具備指導教師與控制工程師具名簽核！"
+  exit 2  # 物理阻斷無授權的實體機台部署
+fi
+echo "APPROVED by Instructor=$INSTRUCTOR_APPROVAL_ID, Engineer=$ENGINEER_APPROVAL_ID"</pre>
+            </div>
+            <div class="card">
+              <h4>💬 PR 討論串 <code>@claude</code> 自動修復實例</h4>
+              <p><strong>審查者留言 (Line 42)</strong>：<code class="inline">@claude DecodeFx3uBits 收到殘缺封包（長度 &lt; 8 bytes）時會拋 IndexOutOfRangeException，請補上長度與 STX/ETX/Checksum 校驗並補單元測試。</code></p>
+              <p style="margin-top:8px;"><strong>Claude 自動回應</strong>：已推送 Commit <code class="inline">a9f31c</code>，新增 <code class="inline">TryValidateChecksum()</code> 防禦並補上 3 組異常封包 xUnit 測試，CI 全綠，等待 Code Owner 核准合併！</p>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- 10 -->
@@ -1404,6 +1710,21 @@ monitors:
   - name: vacuum_ps1_establish_ms
     threshold_max: 1200.0          # D+ 吸氣到 ps1 觸發超過 1.2 秒 (預警吸盤老化/漏氣)
     action: notify_claude_on_call  # 觸發 Slack @Claude 進行 RCA 診斷</pre>
+      
+        <div class="deep-block" data-deep="map-10">
+          <div class="deep-title">深度細節：完整 <code>bands.yaml</code> 控制帶規格與定期弱點掃描清單</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>監控指標 (bands.yaml)</th><th>正常基線</th><th>越界門檻</th><th>自動閉環處置動作</th></tr></thead>
+              <tbody>
+                <tr><td><code class="inline">fx3u_serial_checksum_error_rate</code></td><td>&lt; 0.1%</td><td>&gt; 1.0%</td><td>自動開立 <code class="inline">intent.md</code> 優化重試退避與濾波</td></tr>
+                <tr><td><code class="inline">vacuum_ps1_establish_ms</code></td><td>350 ~ 600 ms</td><td>&gt; 1200 ms</td><td>通知 <code class="inline">@Claude</code> 預警真空產生器／吸盤老化漏氣</td></tr>
+                <tr><td><code class="inline">digital_twin_sync_drift_ms</code></td><td>&lt; 18 ms</td><td>&gt; 50 ms</td><td>自動開立效能剖析工單檢查 3D 渲染管線</td></tr>
+                <tr><td><code class="inline">cylinder_a_stroke_ms</code></td><td>600 ~ 900 ms</td><td>&gt; 2000 ms</td><td>預警導桿滑台潤滑不足或氣壓低於 4 kg/cm²</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </section>
 
       <!-- 11 -->
@@ -1446,6 +1767,28 @@ monitors:
             <text x="867" y="64" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">4. 自動覆盤 &amp; 回寫 CLAUDE.md + Eval</text>
             <text x="867" y="84" text-anchor="middle" font-size="10" fill="#334155">將該故障永久轉化為第 31 個 Eval 用例，永不再犯</text>
           </svg>
+        </div>
+      
+        <div class="deep-block" data-deep="map-11">
+          <div class="deep-title">深度細節：實習工場事故 Slack <code>@Claude</code> 排錯實錄與 5-Whys 覆盤範本</div>
+          <div class="grid-2">
+            <div class="card">
+              <h4>🚨 事故現場 <code>@Claude</code> 對話實錄</h4>
+              <ul>
+                <li><strong>值班教師</strong>：<code class="inline">@Claude 機台 #2 在連續循環第 3 顆黑料朝下時卡在 Step 5 沒反應，幫查一下！</code></li>
+                <li><strong>Claude (3 秒內調用 MCP)</strong>：拉取 FX3U Log 與 3D 快照後發現：<code class="inline">Y6(R1 正轉)</code> 已輸出 2.4 秒但 <code class="inline">X6(e1 正轉端點)</code> 未亮，研判為前一次翻轉已停在 <code class="inline">e1</code>，程式未判斷目前位於 <code class="inline">e1</code> 應改送 <code class="inline">Y7(R2 反轉)</code>！</li>
+                <li><strong>沙盒驗證</strong>：已在 3D 數位孿生重現並驗證補丁，等待教師點擊核准 Hotfix！</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4>📝 自動生成 5-Whys 覆盤與閉環沉澱</h4>
+              <ul>
+                <li><strong>Why 1</strong>：為何卡在 Step 5？→ 送出 <code class="inline">R1</code> 但馬達早已在 <code class="inline">e1</code> 端點。</li>
+                <li><strong>Why 2</strong>：為何會重送 <code class="inline">R1</code>？→ 步進邏輯未讀取當前 <code class="inline">e0 / e1</code> 狀態做雙向切換。</li>
+                <li><strong>永久閉環</strong>：已將規則「<em>Step 5 翻轉必先讀 e0/e1：在 e0 送 R1、在 e1 送 R2</em>」回寫至 <code class="inline">CLAUDE.md</code> 並新增為第 31 題 Continuous Eval！</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1494,6 +1837,21 @@ monitors:
             <text x="926" y="92" text-anchor="middle" font-size="10.5" fill="#334155">實機投料驗證單一/連續/翻料</text>
             <text x="926" y="110" text-anchor="middle" font-size="10.5" fill="#334155">與 3D 數位孿生 &lt;30ms 即時同步</text>
           </svg>
+        </div>
+      
+        <div class="deep-block" data-deep="map-12">
+          <div class="deep-title">深度細節：人機 70/30 權責矩陣 (RACI) 與機電軟體 DORA 效能指標</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>工程工作項目</th><th>AI Agent (Claude Code) 承擔 70%</th><th>人類工程師 / 教師 主導 30%</th></tr></thead>
+              <tbody>
+                <tr><td><strong>規格與建模</strong></td><td>彙整文字產出 <code class="inline">intent.md</code> / <code class="inline">spec.md</code> 與 10 大 UML 圖</td><td>確認勞動部檢定動作細節、急停保壓與安全邊界</td></tr>
+                <tr><td><strong>通訊與控制實作</strong></td><td>撰寫 FX3U 序列封包層、FSM 狀態機與 3D 綁定碼</td><td>審查 <code class="inline">plan.md</code>、把關不阻塞 UI 與非同步資源釋放</td></tr>
+                <tr><td><strong>測試與評測</strong></td><td>撰寫 xUnit 測試、30 情境 CI Evals 與覆盤草稿</td><td>設計極端邊界故障情境、審查通過率門檻</td></tr>
+                <tr><td><strong>實體機台部署</strong></td><td>打包 MSIX、產出 4 階段乾跑檢核表</td><td><strong>唯一授權者</strong>：調整空壓氣源、磁簧感測與實機乾跑驗收</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
