@@ -2430,7 +2430,9 @@ END LOOP</pre>
     document.querySelectorAll('.svg-box').forEach(box => {
       const id = box.getAttribute('data-zoom');
       const vp = box.querySelector('.svg-viewport');
+      if (!id || !vp) return;
       const svg = vp.querySelector('svg');
+      if (!svg) return;
       boxStates[id] = { x: 0, y: 0, s: 1, svg };
       let dragging = false, sx = 0, sy = 0;
 
@@ -2477,7 +2479,7 @@ END LOOP</pre>
       document.body.setAttribute('data-theme', cur === 'light' ? 'dark' : 'light');
     }
 
-    // Offline VS Code Dark+ Syntax Highlighter for all <pre> code blocks
+    // Offline VS Code Dark+ Single-Pass Syntax Highlighter (zero HTML tag corruption!)
     function highlightCodeBlock(pre) {
       const raw = pre.textContent;
       const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -2487,20 +2489,25 @@ END LOOP</pre>
       const isYaml   = /^\s*(monitors:|on:|jobs:|runs-on:|threshold_max:|action:)/m.test(raw);
       const isPs     = /\$ToolTarget|\$env:|Write-Error/.test(raw);
 
+      const csRegex = /("[^"]*"|'[^']*')|\b(0x[0-9A-Fa-f]+|\d+\.\d+|\d+)\b|\b(public|private|sealed|class|static|readonly|using|var|new|void|bool|int|byte|char|string|async|true|false)\b|\b(if|else|for|foreach|while|return|await|switch|case)\b|\b(Task|SerialPort|Parity|StopBits|CancellationToken|ReadOnlySpan|Convert|Assert|Fact|IIoAdapter|IDisposable|MitsubishiFx3uSerialClient|C2StepSequenceFsm|C2Step|IoInputs|IoOutputs)\b|\b([A-Z][A-Za-z0-9_]*)(?=\()/g;
+      const pseudoRegex = /("[^"]*"|'[^']*')|\b(ALGORITHM|INPUT|INIT|LOOP|EVERY|IF|NOT|THEN|ELSE|END|SWITCH|CASE|CONTINUE|AND|OR)\b|\b(\d+ms|\d+~\d+s|\d+s|\d+)\b|\b([A-Za-z_][A-Za-z0-9_]*)(?=\()/g;
+      const psRegex = /("[^"]*"|'[^']*')|(\$[A-Za-z0-9_:]+)|\b(if|else|exit|and|or|-match|-eq)\b|\b(Write-Error|Get-ChildItem|Get-Content|ConvertFrom-Json)\b|\b(\d+)\b/g;
+      const mdRegex = /("[^"]*"|'[^']*')|\b(dotnet|claude|git|Build|Test|Lint|Bugs|Safety|Compliance|Author|Status|Commands|Architecture)\b|\b(X\d+|Y\d+|s[0-2]|a[01]|b[01]|c0|ps1|e[01]|EMS|COS1|COS2|RL|GL|YL|FX3U|IIoAdapter|PeriodicTimer|MitsubishiFx3uSerialClient)\b|\b(\d+ms|\d+s|\d+%)\b/g;
+
       const colored = lines.map(line => {
         const trimmed = line.trim();
-        // Full-line comments or markdown headers
+        if (trimmed.startsWith('//')) return `<span class="hl-com">${esc(line)}</span>`;
         if (!isCSharp && !isPseudo && /^#{1,3}\s+/.test(trimmed)) {
-          if (isYaml || isPs) return `<span class="hl-com">${esc(line)}</span>`;
+          if (isYaml || isPs || trimmed.startsWith('# [') || trimmed.startsWith('# ===')) {
+            return `<span class="hl-com">${esc(line)}</span>`;
+          }
           return `<span class="hl-head">${esc(line)}</span>`;
         }
-        if (trimmed.startsWith('//')) return `<span class="hl-com">${esc(line)}</span>`;
         if ((isYaml || isPs) && trimmed.startsWith('#')) return `<span class="hl-com">${esc(line)}</span>`;
 
-        // Split inline comment for C# / YAML / PS / Pseudo
         let codePart = line, comPart = '';
         const cIdx = line.indexOf('//');
-        const hIdx = (isYaml || isPs) ? line.indexOf(' #') : -1;
+        const hIdx = (!isCSharp && !isPseudo) ? line.indexOf(' #') : -1;
         if (cIdx !== -1 && !line.slice(0, cIdx).includes('://')) {
           codePart = line.slice(0, cIdx);
           comPart = `<span class="hl-com">${esc(line.slice(cIdx))}</span>`;
@@ -2509,45 +2516,55 @@ END LOOP</pre>
           comPart = `<span class="hl-com">${esc(line.slice(hIdx))}</span>`;
         }
 
-        // Tokenize strings first so keywords inside strings are untouched
-        const parts = codePart.split(/("[^"]*"|'[^']*')/g);
-        const out = parts.map((seg, i) => {
-          if (i % 2 === 1) return `<span class="hl-str">${esc(seg)}</span>`;
-          let s = esc(seg);
-          if (isCSharp) {
-            s = s.replace(/\b(0x[0-9A-Fa-f]+|\d+\.\d+|\d+)\b/g, '<span class="hl-num">$1</span>');
-            s = s.replace(/\b(public|private|sealed|class|static|readonly|using|var|new|void|bool|int|byte|char|string|async|true|false)\b/g, '<span class="hl-kw">$1</span>');
-            s = s.replace(/\b(if|else|for|foreach|while|return|await|switch|case)\b/g, '<span class="hl-ctrl">$1</span>');
-            s = s.replace(/\b(Task|SerialPort|Parity|StopBits|CancellationToken|ReadOnlySpan|Convert|Assert|Fact|IIoAdapter|IDisposable|MitsubishiFx3uSerialClient|C2StepSequenceFsm|C2Step|IoInputs|IoOutputs)\b/g, '<span class="hl-type">$1</span>');
-            s = s.replace(/\b([A-Z][A-Za-z0-9_]*)(?=\()/g, '<span class="hl-fn">$1</span>');
-          } else if (isPseudo) {
-            s = s.replace(/\b(ALGORITHM|INPUT|INIT|LOOP|EVERY|IF|NOT|THEN|ELSE|END|SWITCH|CASE|CONTINUE|AND|OR)\b/g, '<span class="hl-ctrl">$1</span>');
-            s = s.replace(/\b(\d+ms|\d+~\d+s|\d+s|\d+)\b/g, '<span class="hl-num">$1</span>');
-            s = s.replace(/\b([A-Za-z_][A-Za-z0-9_]*)(?=\()/g, '<span class="hl-fn">$1</span>');
-          } else if (isYaml) {
-            s = s.replace(/^(\s*-?\s*)([A-Za-z0-9_-]+:)/, '$1<span class="hl-key">$2</span>');
-            s = s.replace(/\b(\d+\.\d+|\d+)\b/g, '<span class="hl-num">$1</span>');
-          } else if (isPs) {
-            s = s.replace(/(\$[A-Za-z0-9_:]+)/g, '<span class="hl-attr">$1</span>');
-            s = s.replace(/\b(if|else|exit|and|or|-match|-eq)\b/g, '<span class="hl-ctrl">$1</span>');
-            s = s.replace(/\b(Write-Error|Get-ChildItem|Get-Content|ConvertFrom-Json)\b/g, '<span class="hl-fn">$1</span>');
-          } else {
-            // Markdown / Intent / CLAUDE.md / REVIEW.md
-            s = s.replace(/^(\s*-\s+)([A-Za-z0-9_ &amp;]+:)/, '$1<span class="hl-key">$2</span>');
-            s = s.replace(/\b(dotnet|claude|git|Build|Test|Lint|Bugs|Safety|Compliance|Author|Status)\b/g, '<span class="hl-kw">$1</span>');
-            s = s.replace(/\b(X\d+|Y\d+|s[0-2]|a[01]|b[01]|c0|ps1|e[01]|EMS|COS1|COS2|RL|GL|YL|FX3U)\b/g, '<span class="hl-type">$1</span>');
-            s = s.replace(/\b(\d+ms|\d+s|\d+%)\b/g, '<span class="hl-num">$1</span>');
-          }
-          return s;
-        }).join('');
-        return out + comPart;
+        let s = esc(codePart);
+        if (isCSharp) {
+          s = s.replace(csRegex, (m, str, num, kw, ctrl, typ, fn) => {
+            if (str)  return `<span class="hl-str">${str}</span>`;
+            if (num)  return `<span class="hl-num">${num}</span>`;
+            if (kw)   return `<span class="hl-kw">${kw}</span>`;
+            if (ctrl) return `<span class="hl-ctrl">${ctrl}</span>`;
+            if (typ)  return `<span class="hl-type">${typ}</span>`;
+            if (fn)   return `<span class="hl-fn">${fn}</span>`;
+            return m;
+          });
+        } else if (isPseudo) {
+          s = s.replace(pseudoRegex, (m, str, ctrl, num, fn) => {
+            if (str)  return `<span class="hl-str">${str}</span>`;
+            if (ctrl) return `<span class="hl-ctrl">${ctrl}</span>`;
+            if (num)  return `<span class="hl-num">${num}</span>`;
+            if (fn)   return `<span class="hl-fn">${fn}</span>`;
+            return m;
+          });
+        } else if (isYaml) {
+          s = s.replace(/^(\s*-?\s*)([A-Za-z0-9_-]+:)/, '$1<span class="hl-key">$2</span>');
+          s = s.replace(/("[^"]*"|'[^']*')|\b(\d+\.\d+|\d+)\b/g, (m, str, num) =>
+            str ? `<span class="hl-str">${str}</span>` : `<span class="hl-num">${num}</span>`
+          );
+        } else if (isPs) {
+          s = s.replace(psRegex, (m, str, attr, ctrl, fn, num) => {
+            if (str)  return `<span class="hl-str">${str}</span>`;
+            if (attr) return `<span class="hl-attr">${attr}</span>`;
+            if (ctrl) return `<span class="hl-ctrl">${ctrl}</span>`;
+            if (fn)   return `<span class="hl-fn">${fn}</span>`;
+            if (num)  return `<span class="hl-num">${num}</span>`;
+            return m;
+          });
+        } else {
+          s = s.replace(mdRegex, (m, str, kw, typ, num) => {
+            if (str) return `<span class="hl-str">${str}</span>`;
+            if (kw)  return `<span class="hl-kw">${kw}</span>`;
+            if (typ) return `<span class="hl-type">${typ}</span>`;
+            if (num) return `<span class="hl-num">${num}</span>`;
+            return m;
+          });
+        }
+        return s + comPart;
       }).join('\n');
 
       pre.innerHTML = colored;
     }
-    document.addEventListener('DOMContentLoaded', () => {
-      document.querySelectorAll('pre').forEach(highlightCodeBlock);
-    });
+    // Run immediately since script is at bottom of body
+    document.querySelectorAll('pre').forEach(highlightCodeBlock);
 
   </script>
 </body>
